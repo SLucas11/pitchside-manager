@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.json"><script>window.PSAPP={version:"1.7.0",installed:function(){var m=window.matchMedia;return navigator.standalone===true||!!(m&&(m("(display-mode: fullscreen)").matches||m("(display-mode: standalone)").matches||m("(display-mode: minimal-ui)").matches))||/[?&]src=app/.test(location.search)},updBtn:function(big){return big?'<button class="btn tall ghost" data-upd><span>⟳ Update game</span><small>Version '+PSAPP.version+' · check for a new version</small></button>':'<button class="btn ghost" data-upd>⟳ Check for updates</button><span class="sndst mute">Version '+PSAPP.version+'</span>'}}</script><meta name="theme-color" content="#061634"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pitchside"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.json"><script>window.PSAPP={version:"1.8.0",installed:function(){var m=window.matchMedia;return navigator.standalone===true||!!(m&&(m("(display-mode: fullscreen)").matches||m("(display-mode: standalone)").matches||m("(display-mode: minimal-ui)").matches))||/[?&]src=app/.test(location.search)},updBtn:function(big){return big?'<button class="btn tall ghost" data-upd><span>⟳ Update game</span><small>Version '+PSAPP.version+' · check for a new version</small></button>':'<button class="btn ghost" data-upd>⟳ Check for updates</button><span class="sndst mute">Version '+PSAPP.version+'</span>'}}</script><meta name="theme-color" content="#061634"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pitchside"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Pitchside Manager</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1356,14 +1356,61 @@ function grassCols(q){return[['#7aa94c','#6c9a41','#739f46'],['#68ad4c','#5a9c42
 function grassIdx(st,u,v){switch(st){case'wide':return Math.floor(u*6)%2;case'checks':return(Math.floor(u*12)+Math.floor(v*8))%2;case'diagonal':return((Math.floor((u*105+v*68)/9)%2)+2)%2;case'plaid':return Math.floor(u*12)%2+Math.floor(v*8)%2;case'plain':return 2;default:return Math.floor(u*12)%2}}
 function migrate(){if(S&&S.clubs&&!S.wv){addWorld();}if(S&&S.st&&!S.st.sd)S.st.sd={};if(S&&S.st&&!S.st.pitch)S.st.pitch={q:S.st.x&&S.st.x.hybrid?2:1,style:'stripes'};if(S&&S.st&&S.st.x)delete S.st.x.hybrid}
 
-/* generated player portrait: face, hair and the club shirt, all from the player's seed */
-const AV_SK=['#f1c9a5','#d9a27a','#a8714a','#6b4428','#f6d7bf'],AV_HR=['#2b1d12','#5a3a1e','#111','#c89b4a','#7a2e14'];
-function avatar(p,s){s=s||40;const c=D.C[p.c]||{c1:'#5cc8ff',c2:'#ffffff'};const sd=p.sd||p.id||1;const sk=AV_SK[sd%5],hr=AV_HR[(sd>>3)%5];const st=(sd>>5)%5;const beard=(sd>>7)%4===0;const shirt=p.p==='GK'?'#c6f03c':c.c1;const col=p.p==='GK'?'#222':c.c2;
- const hair=[`<path d="M12 17c0-7 4-10 8-10s8 3 8 10c-2-3-5-4-8-4s-6 1-8 4z" fill="${hr}"/>`,`<path d="M12.5 15c0-5 3.5-8 7.5-8s7.5 3 7.5 8c-1-1.5-4-2.5-7.5-2.5S13.5 13.5 12.5 15z" fill="${hr}" opacity=".85"/>`,`<g fill="${hr}">${[13,16,19,22,25,27].map((x,i)=>`<circle cx="${x}" cy="${9+(i%2)}" r="3"/>`).join('')}<circle cx="12.5" cy="13" r="2.4"/><circle cx="27.5" cy="13" r="2.4"/></g>`,`<path d="M11.5 22c-1-10 3-15 8.5-15s9.5 5 8.5 15c-.5-4-1.5-7-2.5-8-2 1-4 1.5-6 1.5s-4-.5-6-1.5c-1 1-2 4-2.5 8z" fill="${hr}"/>`,''][st];
- return`<svg class="av" width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="avg${sd}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4c8f"/><stop offset="1" stop-color="#0b2252"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#avg${sd})"/>
- <path d="M4 40c1-8 7-12 16-12s15 4 16 12z" fill="${shirt}"/><path d="M15 28.6l5 4 5-4" fill="none" stroke="${col}" stroke-width="2"/><rect x="17" y="23" width="6" height="6" rx="2" fill="${sk}" opacity=".92"/>
- <ellipse cx="20" cy="17.5" rx="7.6" ry="8.6" fill="${sk}"/><ellipse cx="12.6" cy="18.5" rx="1.4" ry="2" fill="${sk}"/><ellipse cx="27.4" cy="18.5" rx="1.4" ry="2" fill="${sk}"/>${beard?`<path d="M13 19c1 6 4 8.5 7 8.5s6-2.5 7-8.5c-2 2.5-4 3-7 3s-5-.5-7-3z" fill="${hr}" opacity=".85"/>`:''}
- <circle cx="17" cy="17.5" r="1" fill="#1b1b1b"/><circle cx="23" cy="17.5" r="1" fill="#1b1b1b"/><path d="M17.6 22.4q2.4 1.4 4.8 0" stroke="#7a4030" stroke-width=".9" fill="none" stroke-linecap="round"/>${hair}</svg>`}
+/* generated player portrait: a shaded, semi-realistic head and shoulders. Skin tone, hair and features follow the
+   player's seed, nudged by the origin of his name where the name pools tell us, so squads look like real squads. */
+const AV_SK=['#f3d3bd','#eac2a0','#dcab84','#c99467','#b07a4f','#93603b','#6f4428','#4e2f1c'],AV_HR=['#1a120c','#2b1d12','#3d2716','#5a3a1e','#7a5531','#a37a45','#c9a46a','#8a3b1c'];
+let AVNAT=null;function avNat(n){if(!AVNAT){AVNAT={};for(const k in NP){if(k==='x')continue;for(const ln of NP[k][1])AVNAT[ln]=AVNAT[ln]||k}}const ln=(n||'').split(' ').slice(-1)[0];return AVNAT[ln]||null}
+const AV_PROF={af:[[5,6,7,7,6],[0,0,0,1]],ab:[[2,3,3,4,4,2],[0,0,1,1]],jp:[[1,1,2,2],[0,0,1]],kr:[[1,1,2],[0,0,1]],cn:[[1,1,2],[0,0,1]],br:[[1,2,3,4,5,6,3],[0,1,1,2,3]],sa:[[1,2,3,4,5,3],[0,1,1,2]],co:[[2,3,4,5,6],[0,0,1,2]],mx:[[2,3,3,4],[0,1,1,2]],ar:[[0,1,1,2,3],[0,1,2,3,4]],es:[[0,1,1,2,2],[0,1,2,3]],it:[[0,1,1,2,2],[0,1,2,3]],pt:[[0,1,2,2,3],[0,1,2,3]],tr:[[1,2,2,3],[0,1,1,2]],gr:[[1,1,2,2],[0,1,1,2]],fr:[[0,0,1,2,5,6,7],[0,1,2,3,4]],nl:[[0,0,0,1,5,6],[1,2,3,4,5,6]],en:[[0,0,0,1,5,6],[1,2,3,4,5,6,7]],sc:[[0,0,0,1],[2,3,4,5,6,7]],de:[[0,0,0,1,2],[1,2,3,4,5,6]],sk:[[0,0,0,1],[3,4,5,6,6]],ee:[[0,0,1,1],[1,2,3,4,5]],us:[[0,1,2,5,6,7],[0,1,2,3,4,5]],au:[[0,0,1],[2,3,4,5,6]]};
+function avLook(p){const sd=(p.sd||p.id||1)>>>0;const R=k=>h3(sd*0.0137+k*7.31);const pick=(a,k)=>a[Math.floor(R(k)*a.length)%a.length];const prof=AV_PROF[avNat(p.n)]||[[0,0,1,1,2,3,4,5,6,7],[0,1,1,2,3,4,5,6]];const ti=pick(prof[0],1);const dark=ti>=5;const hi=dark?pick([0,0,1],2):pick(prof[1],2);return{ti,sk:AV_SK[ti],hr:AV_HR[hi],dark,R,pick,sd}}
+function avatar(p,s){s=s||40;const c=D.C[p.c]||{c1:'#5cc8ff',c2:'#ffffff'};const lk=avLook(p),sd=lk.sd,R=lk.R,pick=lk.pick,ti=lk.ti,sk=lk.sk,dark=lk.dark,hr=lk.hr;const age=p.a||25;
+ const sh=shadeHex(sk,0.78),sh2=shadeHex(sk,0.62),lt=shadeHex(sk,1.08),lip=dark?shadeHex(sk,0.72):shadeHex(sk,0.86),lipD=shadeHex(lip,0.82);
+ const eye=dark||ti>=3?pick(['#3b2414','#2a180c','#4a2d18'],3):pick(['#3b2414','#5a3a1e','#4f7aa8','#5f8c6a','#7a5a2e','#3b2414'],3);
+ const W=pick([0,0.6,1.2,-0.6],4),L=pick([0,0.8,-0.6,1.4],5),jaw=pick([0,1,2],6);/* face width, length, jaw shape */
+ const hs=dark?pick(['buzz','buzz','afro','twists','fade','bald','crop'],7):pick(['crop','crop','quiff','fade','slick','long','buzz','curly','bun','fringe'],7);
+ const beard=age>=19?pick(['','','','stubble','stubble','short','full','goatee'],8):'';const grey=age>=33?Math.min(0.55,(age-32)*0.09):0;const recede=age>=31&&R(9)<0.35;
+ const shirt=p.p==='GK'?'#c6f03c':c.c1,trim=p.p==='GK'?'#222':(cdist(c.c1,c.c2)<60?shadeHex(c.c1,0.6):c.c2);const id='pf'+sd+'_'+s;
+ const fx=50,top=24-L*0.6,bot=74+L,hw=19.5+W;const jw=[hw*0.62,hw*0.72,hw*0.52][jaw];
+ const face=`M${fx-hw} ${top+16}C${fx-hw} ${top+3} ${fx-hw*0.55} ${top-2} ${fx} ${top-2}S${fx+hw} ${top+3} ${fx+hw} ${top+16}C${fx+hw+0.4} ${top+30} ${fx+hw-1.5} ${bot-14} ${fx+jw} ${bot-5}C${fx+jw*0.55} ${bot} ${fx+3} ${bot+1} ${fx} ${bot+1}S${fx-jw*0.55} ${bot} ${fx-jw} ${bot-5}C${fx-hw+1.5} ${bot-14} ${fx-hw-0.4} ${top+30} ${fx-hw} ${top+16}Z`;
+ const ey=top+27+L*0.3,ex=8.2+W*0.3,brow=ey-6.2,ny=ey+13+L*0.4,my=ny+8.2+L*0.2;
+ const hairC=grey?mixHex(hr,'#b9b4ab',grey):hr,hairL=shadeHex(hairC,1.35),hairD=shadeHex(hairC,0.7);
+ const hairTop=recede?top+5:top+1.5;
+ const H={
+  buzz:`<path d="M${fx-hw+0.5} ${top+17}C${fx-hw} ${top+2} ${fx-hw*0.5} ${hairTop-3} ${fx} ${hairTop-3}S${fx+hw} ${top+2} ${fx+hw-0.5} ${top+17}C${fx+hw-3} ${top+9} ${fx+8} ${hairTop+3} ${fx} ${hairTop+3}S${fx-hw+3} ${top+9} ${fx-hw+0.5} ${top+17}Z" fill="${hairC}" opacity=".9"/>`,
+  crop:`<path d="M${fx-hw-0.8} ${top+19}C${fx-hw-2} ${top-1} ${fx-hw*0.4} ${hairTop-7} ${fx+2} ${hairTop-6}S${fx+hw+2.5} ${top} ${fx+hw+0.8} ${top+19}C${fx+hw-2} ${top+9} ${fx+hw*0.6} ${hairTop+3} ${fx+4} ${hairTop+4}C${fx-4} ${hairTop+5} ${fx-hw+3} ${top+9} ${fx-hw-0.8} ${top+19}Z" fill="url(#${id}h)"/>`,
+  fringe:`<path d="M${fx-hw-1} ${top+20}C${fx-hw-2} ${top-2} ${fx-hw*0.4} ${hairTop-7} ${fx+2} ${hairTop-6}S${fx+hw+2.5} ${top} ${fx+hw+1} ${top+20}C${fx+hw-1} ${top+12} ${fx+hw*0.5} ${top+12} ${fx+6} ${top+11}L${fx-2} ${top+13}L${fx-8} ${top+11}C${fx-hw+2} ${top+11} ${fx-hw+1} ${top+13} ${fx-hw-1} ${top+20}Z" fill="url(#${id}h)"/>`,
+  quiff:`<path d="M${fx-hw-0.8} ${top+19}C${fx-hw-2} ${top-2} ${fx-hw*0.3} ${hairTop-12} ${fx+5} ${hairTop-11}S${fx+hw+3} ${top-1} ${fx+hw+0.8} ${top+19}C${fx+hw-2} ${top+8} ${fx+hw*0.6} ${hairTop+2} ${fx+4} ${hairTop+3}C${fx-4} ${hairTop+4} ${fx-hw+3} ${top+9} ${fx-hw-0.8} ${top+19}Z" fill="url(#${id}h)"/><path d="M${fx-6} ${hairTop-6}C${fx} ${hairTop-11} ${fx+8} ${hairTop-10} ${fx+12} ${hairTop-6}" stroke="${hairL}" stroke-width="1.2" fill="none" opacity=".6"/>`,
+  slick:`<path d="M${fx-hw-0.6} ${top+20}C${fx-hw-1.5} ${top-1} ${fx-hw*0.4} ${hairTop-6} ${fx} ${hairTop-6}S${fx+hw+1.5} ${top-1} ${fx+hw+0.6} ${top+20}C${fx+hw-2} ${top+7} ${fx+8} ${hairTop+2} ${fx} ${hairTop+2}S${fx-hw+2} ${top+7} ${fx-hw-0.6} ${top+20}Z" fill="url(#${id}h)"/>${[-8,-3,2,7].map(o=>`<path d="M${fx+o} ${hairTop+1}C${fx+o+1} ${hairTop-3} ${fx+o+4} ${hairTop-4} ${fx+o+8} ${hairTop-3}" stroke="${hairL}" stroke-width=".8" fill="none" opacity=".45"/>`).join('')}`,
+  fade:`<path d="M${fx-hw+0.2} ${top+18}C${fx-hw} ${top+2} ${fx-hw*0.5} ${hairTop-6} ${fx} ${hairTop-6}S${fx+hw} ${top+2} ${fx+hw-0.2} ${top+18}C${fx+hw-3} ${top+8} ${fx+8} ${hairTop+2} ${fx} ${hairTop+2}S${fx-hw+3} ${top+8} ${fx-hw+0.2} ${top+18}Z" fill="url(#${id}h)"/><path d="M${fx-hw+0.3} ${top+18}C${fx-hw+0.5} ${top+12} ${fx-hw+2} ${top+9} ${fx-hw+4} ${top+8}L${fx-hw+4} ${top+15}Z M${fx+hw-0.3} ${top+18}C${fx+hw-0.5} ${top+12} ${fx+hw-2} ${top+9} ${fx+hw-4} ${top+8}L${fx+hw-4} ${top+15}Z" fill="${hairC}" opacity=".35"/>`,
+  afro:`<path d="M${fx-hw-3} ${top+20}C${fx-hw-7} ${top-6} ${fx-hw*0.3} ${hairTop-13} ${fx+1} ${hairTop-13}S${fx+hw+7} ${top-6} ${fx+hw+3} ${top+20}C${fx+hw} ${top+10} ${fx+9} ${hairTop+3} ${fx} ${hairTop+3}S${fx-hw} ${top+10} ${fx-hw-3} ${top+20}Z" fill="url(#${id}h)"/><g fill="${hairL}" opacity=".18">${Array.from({length:22},(_,i)=>`<circle cx="${fx-hw-2+R(20+i)*(hw*2+4)}" cy="${hairTop-11+R(50+i)*14}" r="1.1"/>`).join('')}</g>`,
+  curly:`<g fill="url(#${id}h)">${Array.from({length:13},(_,i)=>{const a=Math.PI*(1.02+i*0.075);return `<circle cx="${fx+Math.cos(a)*(hw+1)}" cy="${top+15+Math.sin(a)*(hw-2)}" r="${4.2+R(70+i)*1.2}"/>`}).join('')}<path d="M${fx-hw} ${top+15}C${fx-hw} ${hairTop-4} ${fx+hw} ${hairTop-4} ${fx+hw} ${top+15}C${fx+hw-4} ${top+8} ${fx-hw+4} ${top+8} ${fx-hw} ${top+15}Z"/></g>`,
+  twists:`<path d="M${fx-hw-1.5} ${top+19}C${fx-hw-3} ${top-2} ${fx-hw*0.4} ${hairTop-9} ${fx} ${hairTop-9}S${fx+hw+3} ${top-2} ${fx+hw+1.5} ${top+19}C${fx+hw-2} ${top+9} ${fx+8} ${hairTop+3} ${fx} ${hairTop+3}S${fx-hw+2} ${top+9} ${fx-hw-1.5} ${top+19}Z" fill="url(#${id}h)"/><g stroke="${hairL}" stroke-width=".9" opacity=".35">${Array.from({length:9},(_,i)=>`<path d="M${fx-hw+3+i*(hw*2-6)/8} ${hairTop-6+Math.abs(i-4)*0.9}v5"/>`).join('')}</g>`,
+  long:`<path d="M${fx-hw-2} ${top+38}C${fx-hw-4} ${top+2} ${fx-hw*0.4} ${hairTop-7} ${fx} ${hairTop-7}S${fx+hw+4} ${top+2} ${fx+hw+2} ${top+38}C${fx+hw} ${top+24} ${fx+hw-1} ${top+10} ${fx+3} ${hairTop+3}C${fx-6} ${hairTop+4} ${fx-hw+1} ${top+12} ${fx-hw-2} ${top+38}Z" fill="url(#${id}h)"/>`,
+  bun:`<path d="M${fx-hw-0.6} ${top+19}C${fx-hw-1.5} ${top-1} ${fx-hw*0.4} ${hairTop-6} ${fx} ${hairTop-6}S${fx+hw+1.5} ${top-1} ${fx+hw+0.6} ${top+19}C${fx+hw-2} ${top+7} ${fx+8} ${hairTop+2} ${fx} ${hairTop+2}S${fx-hw+2} ${top+7} ${fx-hw-0.6} ${top+19}Z" fill="url(#${id}h)"/><ellipse cx="${fx+2}" cy="${hairTop-8}" rx="5.5" ry="4.5" fill="url(#${id}h)"/>`,
+  bald:''}[hs];
+ const bd={'':'',stubble:`<path d="${face}" fill="${hairC}" opacity=".16" clip-path="url(#${id}b)"/>`,short:`<path d="${face}" fill="${hairC}" opacity=".5" clip-path="url(#${id}b)"/>`,full:`<path d="${face}" fill="${hairC}" opacity=".88" clip-path="url(#${id}b)"/>`,goatee:`<path d="M${fx-6} ${my-1}C${fx-6} ${my+7} ${fx-3} ${bot-1} ${fx} ${bot}S${fx+6} ${my+7} ${fx+6} ${my-1}C${fx+3} ${my+2} ${fx-3} ${my+2} ${fx-6} ${my-1}Z M${fx-6.5} ${my-2.5}C${fx-3} ${my-4.5} ${fx+3} ${my-4.5} ${fx+6.5} ${my-2.5}" fill="${hairC}" stroke="${hairC}" stroke-width="1.2" opacity=".8"/>`}[beard];
+ const eyeG=(x,d)=>`<path d="M${x-4.6} ${ey}C${x-2.6} ${ey-2.9} ${x+2.6} ${ey-2.9} ${x+4.6} ${ey}C${x+2.6} ${ey+2.2} ${x-2.6} ${ey+2.2} ${x-4.6} ${ey}Z" fill="#f4efe8"/><circle cx="${x+d*0.4}" cy="${ey-0.1}" r="2.2" fill="${eye}"/><circle cx="${x+d*0.4}" cy="${ey-0.1}" r="1.05" fill="#0c0806"/><circle cx="${x+d*0.4+0.7}" cy="${ey-0.9}" r=".55" fill="#fff" opacity=".85"/><path d="M${x-4.8} ${ey+0.1}C${x-2.6} ${ey-3.2} ${x+2.6} ${ey-3.2} ${x+4.8} ${ey-0.3}" stroke="#1a100a" stroke-width="1.05" fill="none" stroke-linecap="round"/><path d="M${x-3.8} ${ey-3.1}C${x-1.5} ${ey-4.6} ${x+1.8} ${ey-4.6} ${x+4} ${ey-2.8}" stroke="${sh}" stroke-width=".7" fill="none" opacity=".7"/>`;
+ const browG=(x,f)=>`<path d="M${x-5*f} ${brow+1.2}C${x-2*f} ${brow-1.4} ${x+2.5*f} ${brow-1.6} ${x+5.2*f} ${brow+0.2}L${x+5*f} ${brow+1.6}C${x+2.5*f} ${brow+0.4} ${x-2*f} ${brow+0.8} ${x-5*f} ${brow+2.6}Z" fill="${grey>0.3?mixHex(hr,'#b9b4ab',grey*0.6):hairD}" opacity=".92"/>`;
+ return`<svg class="av" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><defs>
+<linearGradient id="${id}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5aa3"/><stop offset="1" stop-color="#0b2252"/></linearGradient>
+<radialGradient id="${id}s" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="${lt}"/><stop offset=".55" stop-color="${sk}"/><stop offset="1" stop-color="${sh}"/></radialGradient>
+<linearGradient id="${id}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh2}"/><stop offset="1" stop-color="${sh}"/></linearGradient>
+<linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hairL}"/><stop offset=".45" stop-color="${hairC}"/><stop offset="1" stop-color="${hairD}"/></linearGradient>
+<linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shadeHex(shirt,1.08)}"/><stop offset="1" stop-color="${shadeHex(shirt,0.72)}"/></linearGradient>
+<clipPath id="${id}b"><path d="M0 ${ny+1}H100V100H0Z"/></clipPath><clipPath id="${id}c"><rect width="100" height="100" rx="22"/></clipPath></defs>
+<rect width="100" height="100" rx="22" fill="url(#${id}bg)"/><ellipse cx="50" cy="30" rx="40" ry="22" fill="#5cc8ff" opacity=".1"/><g clip-path="url(#${id}c)"><g transform="translate(50 56) scale(1.14) translate(-50 -56)">
+<path d="M6 100C8 84 22 78 37 76L50 84L63 76C78 78 92 84 94 100Z" fill="url(#${id}t)"/><path d="M37 76L50 90L63 76" fill="none" stroke="${trim}" stroke-width="3.2" stroke-linejoin="round"/><path d="M20 82C24 90 25 96 25 100M80 82C76 90 75 96 75 100" stroke="${shadeHex(shirt,0.6)}" stroke-width="1" fill="none" opacity=".6"/>
+<path d="M${fx-9} ${bot-8}L${fx-10} ${bot+9}C${fx-5} ${bot+13} ${fx+5} ${bot+13} ${fx+10} ${bot+9}L${fx+9} ${bot-8}Z" fill="url(#${id}n)"/>
+<ellipse cx="${fx-hw}" cy="${ey+4}" rx="3.2" ry="5.4" fill="${sh}"/><ellipse cx="${fx+hw}" cy="${ey+4}" rx="3.2" ry="5.4" fill="${sh}"/><path d="M${fx-hw-0.6} ${ey+1.5}c-1.4 1-1.4 4 0 5.5M${fx+hw+0.6} ${ey+1.5}c1.4 1 1.4 4 0 5.5" stroke="${sh2}" stroke-width=".8" fill="none"/>
+<path d="${face}" fill="url(#${id}s)"/>
+<path d="M${fx-hw+2} ${ey+9}C${fx-hw+4} ${ny+6} ${fx-jw-1} ${bot-6} ${fx-jw+2} ${bot-3}" stroke="${sh}" stroke-width="2.4" fill="none" opacity=".35" stroke-linecap="round"/><path d="M${fx+hw-2} ${ey+9}C${fx+hw-4} ${ny+6} ${fx+jw+1} ${bot-6} ${fx+jw-2} ${bot-3}" stroke="${sh}" stroke-width="2.4" fill="none" opacity=".35" stroke-linecap="round"/>
+${bd}
+${eyeG(fx-ex,1)}${eyeG(fx+ex,-1)}${browG(fx-ex,1)}${browG(fx+ex,-1)}
+<path d="M${fx-1.2} ${ey+1}C${fx-1.6} ${ny-6} ${fx-3.4} ${ny-2} ${fx-3.6} ${ny}C${fx-3} ${ny+1.8} ${fx-1.4} ${ny+1.6} ${fx} ${ny+2}" stroke="${sh}" stroke-width="1.1" fill="none" opacity=".75" stroke-linecap="round"/><path d="M${fx-3.2} ${ny+0.6}c.8 1 1.8 1.2 2.4.8M${fx+3.2} ${ny+0.6}c-.8 1-1.8 1.2-2.4.8" stroke="${sh2}" stroke-width="1" fill="none" stroke-linecap="round"/><ellipse cx="${fx+0.6}" cy="${ny-3}" rx="1.1" ry="2.6" fill="${lt}" opacity=".45"/>
+<path d="M${fx-5.4} ${my}C${fx-2.5} ${my-1.6} ${fx-0.8} ${my-1} ${fx} ${my-0.6}C${fx+0.8} ${my-1} ${fx+2.5} ${my-1.6} ${fx+5.4} ${my}C${fx+2.5} ${my+0.5} ${fx-2.5} ${my+0.5} ${fx-5.4} ${my}Z" fill="${lipD}"/><path d="M${fx-4.8} ${my+0.2}C${fx-2} ${my+3.4} ${fx+2} ${my+3.4} ${fx+4.8} ${my+0.2}C${fx+2} ${my+1} ${fx-2} ${my+1} ${fx-4.8} ${my+0.2}Z" fill="${lip}"/><path d="M${fx-5.2} ${my+0.1}C${fx-2} ${my+0.9} ${fx+2} ${my+0.9} ${fx+5.2} ${my+0.1}" stroke="${shadeHex(lipD,0.7)}" stroke-width=".7" fill="none"/>
+${beard==='short'||beard==='full'?`<path d="M${fx-6.5} ${my-2.6}C${fx-3} ${my-4.6} ${fx+3} ${my-4.6} ${fx+6.5} ${my-2.6}" stroke="${hairC}" stroke-width="${beard==='full'?2.2:1.4}" fill="none" stroke-linecap="round" opacity=".9"/>`:''}
+${age>=30?`<path d="M${fx-ex-3} ${ey+3.6}c1.5 1 3 1 4.5 .4M${fx+ex+3} ${ey+3.6}c-1.5 1-3 1-4.5 .4" stroke="${sh}" stroke-width=".6" fill="none" opacity=".6"/>`:''}
+${H}</g></g></svg>`}
+function mixHex(a,b,t){const x=hexA(a),y=hexA(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
 /* a stadium silhouette in club colours, used behind match and pre-season cards */
 function stadArt(c){const a=c.c1,b=c.c2;return`<svg class="stadart" viewBox="0 0 600 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2c66" stop-opacity="0"/><stop offset="1" stop-color="#071a3d" stop-opacity=".95"/></linearGradient><radialGradient id="sgl"><stop offset="0" stop-color="#fffbe0" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></radialGradient></defs>
  ${[150,450].map(x=>`<rect x="${x-2}" y="18" width="4" height="100" fill="#8fa6c8" opacity=".5"/><rect x="${x-16}" y="10" width="32" height="12" rx="2" fill="#dfe9ff" opacity=".9"/><circle cx="${x}" cy="16" r="44" fill="url(#sgl)" opacity=".45"/>`).join('')}
@@ -1732,7 +1779,7 @@ M.kitSock=1;
  $('#mw').hidden=false;document.body.classList.add('lock');cv=$('#cv');g=cv.getContext('2d');resize();kickoff(0);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function addTeam(t,ids,form){const SK=['#f1c9a5','#d9a27a','#a8714a','#6b4428','#f6d7bf'],HR=['#2b1d12','#5a3a1e','#111','#c89b4a','#7a2e14'];const used=new Set();
  FORMS[form].forEach((s,i)=>{const p=D.P[ids[i]];if(!p)return;const a=attrs(p);const gk=s[0]==='GK';let num=(NUMS[s[0]]||[]).find(n=>!used.has(n));if(!num){num=12;while(used.has(num))num++}used.add(num);
-  M.pl.push({pid:p.id,n:p.n.split(' ').slice(-1)[0],pos:s[0],gk,bx:t?1-s[1]:s[1],bd:s[2],team:t,x:34,y:52.5,vx:0,vy:0,dvx:0,dvy:0,ang:t?1.5708:-1.5708,fx:0,fy:t?1:-1,an:0,r:p.r,pac:gk?a[4]:a[0],sho:gk?40:a[1],pas:a[2],dri:gk?40:a[3],def:gk?60:a[4],sp:7.6+((gk?a[4]:a[0])-60)*0.06,stun:0,slT:0,kickT:0,jumpT:0,dive:0,dvx2:0,cel:0,num,skin:SK[p.sd%5],hair:HR[(p.sd>>3)%5],seed:p.sd%100})})}
+  M.pl.push({pid:p.id,n:p.n.split(' ').slice(-1)[0],pos:s[0],gk,bx:t?1-s[1]:s[1],bd:s[2],team:t,x:34,y:52.5,vx:0,vy:0,dvx:0,dvy:0,ang:t?1.5708:-1.5708,fx:0,fy:t?1:-1,an:0,r:p.r,pac:gk?a[4]:a[0],sho:gk?40:a[1],pas:a[2],dri:gk?40:a[3],def:gk?60:a[4],sp:7.6+((gk?a[4]:a[0])-60)*0.06,stun:0,slT:0,kickT:0,jumpT:0,dive:0,dvx2:0,cel:0,num,skin:avLook(p).sk,hair:avLook(p).hr,seed:p.sd%100})})}
 function crowdTex(){const c=document.createElement('canvas');c.width=64;c.height=256;const x=c.getContext('2d');x.fillStyle='#1d2a44';x.fillRect(0,0,64,256);const cols=[M.kit[0].c1,M.kit[0].c2,'#e9e9e9','#3a4a6b','#c33','#2a5fd0','#f0c040','#222'];for(let i=0;i<2600;i++){x.fillStyle=cols[(Math.random()*cols.length)|0];x.fillRect((Math.random()*64)|0,(Math.random()*256)|0,2,2)}for(let y=0;y<256;y+=8){x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,y,64,1)}return c}
 function optsHTML(){return `<div class="opts"><h2>Match settings</h2><p class="mute">Saved on this device and used for every match you play.</p>${OPTS.map(([k,l,vs])=>`<div class="optr"><b>${l}</b><div class="seg">${vs.map(([v,t])=>`<button class="${OPT[k]===v?'on':''}" data-act="opt" data-v="${k}:${v}">${t}</button>`).join('')}</div></div>`).join('')}<p class="note">Opponent quality also applies when you simulate. Assisted passing sends the ball to the team-mate closest to where you point; Pinpoint makes it near perfect.</p><div class="frow"><button class="btn ghost sm" data-act="optReset">Reset</button><button class="btn" data-act="optClose">Done</button></div></div>`}
 function openOpts(){if(M&&!M.done){M.wasP=M.paused;M.paused=true}modal(optsHTML());const x=document.querySelector('#modal .x');if(x)x.dataset.act='optClose'}
@@ -1742,7 +1789,7 @@ function noiseTex(){const c=document.createElement('canvas');c.width=c.height=96
 function toY(t,d){return t===0?PL*(1-d):PL*d}
 function kickoff(t){const b=M.ball;for(const p of M.pl){p.x=p.bx*PW;p.y=toY(p.team,p.bd*0.46);p.vx=p.vy=p.dvx=p.dvy=0;p.stun=p.slT=p.dive=p.cel=0;p.go=null;p.ang=p.team?1.5708:-1.5708;p.fx=0;p.fy=p.team?1:-1}
  const k=M.pl.filter(p=>p.team===t&&!p.gk).sort((a,c)=>c.bd-a.bd)[0];k.x=34;k.y=52.5+(t?-0.9:0.9);Object.assign(b,{x:34,y:52.5,z:0,vx:0,vy:0,vz:0,shot:false,to:null,at:0});take(k);M.fr=0.9;if(t===0)M.act=k;M.chg=null}
-function take(p){const b=M.ball;if(b.own!==p)p.tkImm=0.45;b.own=p;b.shot=false;b.last=p.team;b.to=null;b.at=0;b.vz=0;if(p.team===0)M.act=p;p.hold=null}
+function take(p){const b=M.ball;if(b.offs&&b.offs.has(p.pid)&&p.team===b.last&&!M.restarting){callOff(p);return}if(b.own!==p)p.tkImm=0.45;b.own=p;b.shot=false;b.last=p.team;b.to=null;b.cross=null;b.offs=null;b.at=0;b.vz=0;if(p.team===0)M.act=p;p.hold=null}
 function nearest(t,x,y,noGk){let best=null,bd=1e9;for(const p of M.pl){if(p.team!==t||(noGk&&p.gk))continue;const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p}}return best}
 function nearOpp(p){let q=null,d=1e9;for(const z of M.pl){if(z.team===p.team)continue;const e=dist(p,z);if(e<d){d=e;q=z}}return{q,d}}
 const openness=p=>nearOpp(p).d;
@@ -1750,31 +1797,74 @@ function segD(a,b,z){const vx=b.x-a.x,vy=b.y-a.y,L=vx*vx+vy*vy||1;const t=clamp(
 /* players set a desired velocity; integration gives smooth acceleration and turning */
 function want(p,dx,dy,spd){const m=Math.hypot(dx,dy);if(m<0.001){p.dvx=p.dvy=0;return}p.dvx=dx/m*spd;p.dvy=dy/m*spd}
 function seek(p,tx,ty,frac){const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);if(d<0.3){p.dvx=p.dvy=0;return}want(p,dx,dy,SP(p)*frac*Math.min(1,d/2.5))}
-function integrate(p,dt,human){const k=1-Math.exp(-dt*(human?14:8));p.vx+=(p.dvx-p.vx)*k;p.vy+=(p.dvy-p.vy)*k;p.x=clamp(p.x+p.vx*dt,0.3,PW-0.3);p.y=clamp(p.y+p.vy*dt,-0.6,PL+0.6);const s=Math.hypot(p.vx,p.vy);
- const ta=p.face!=null?p.face:(s>0.6?Math.atan2(p.vy,p.vx):null);if(ta!=null){let d=ta-p.ang;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;p.ang+=d*(1-Math.exp(-dt*(human?24:14)));p.fx=Math.cos(p.ang);p.fy=Math.sin(p.ang)}p.an+=s*dt*2.1;p.spd=s}
+function integrate(p,dt,hum){const top=SP(p)*(p.gk?1.35:1.08);const ds=Math.min(Math.hypot(p.dvx,p.dvy),top);let s=Math.hypot(p.vx,p.vy);
+ const A=(9.5*(1-s/(top+0.6))+2.4)*(hum?1.3:1)*(0.85+(p.pac||70)/400),DEC=hum?17:13;
+ if(ds<0.05){if(s>0){const ns=Math.max(0,s-DEC*dt);p.vx*=ns/s;p.vy*=ns/s;s=ns}}
+ else{const da=Math.atan2(p.dvy,p.dvx);let ca=s>0.25?Math.atan2(p.vy,p.vx):da;let df=da-ca;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;const tr=(hum?14:9.5)/(1+s*0.15);
+  if(Math.abs(df)>2.1&&s>4.2){s=Math.max(0,s-DEC*1.2*dt);ca+=Math.sign(df)*tr*0.3*dt}
+  else{ca+=clamp(df,-tr*dt,tr*dt);const tgt=ds*Math.max(0.4,Math.cos(Math.min(1.3,Math.abs(df))*0.85));s=s<tgt?Math.min(tgt,s+A*dt):Math.max(tgt,s-DEC*dt)}
+  p.vx=Math.cos(ca)*s;p.vy=Math.sin(ca)*s}
+ p.x=clamp(p.x+p.vx*dt,0.3,PW-0.3);p.y=clamp(p.y+p.vy*dt,-0.6,PL+0.6);
+ const ta=p.face!=null?p.face:(s>0.6?Math.atan2(p.vy,p.vx):null);if(ta!=null){let d=ta-p.ang;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;p.ang+=d*(1-Math.exp(-dt*(hum?20:12)));p.fx=Math.cos(p.ang);p.fy=Math.sin(p.ang)}p.an+=s*dt*2.1;p.spd=s}
+/* ball model: rolling resistance plus a little drag, so passes carry and arrive at a playable pace */
+const BA=()=>1.25+(5-pq())*0.12,BC=0.16;
+function rollDist(v0,t){const k=BA()/BC;return (v0+k)*(1-Math.exp(-BC*t))/BC-k*t}
+function rollT(v0,v){const k=BA()/BC;return Math.log((v0+k)/(Math.max(0,v)+k))/BC}
+function passSpeed(d,va){let lo=va,hi=42;for(let i=0;i<22;i++){const m=(lo+hi)/2;if(rollDist(m,rollT(m,va))<d)lo=m;else hi=m}return hi}
+function rollTimeTo(v0,d){const T=rollT(v0,0);if(rollDist(v0,T)<d)return T;let lo=0,hi=T;for(let i=0;i<20;i++){const m=(lo+hi)/2;if(rollDist(v0,m)<d)lo=m;else hi=m}return hi}
+function ballAt(t){const b=M.ball;let x=b.x,y=b.y,vx=b.vx,vy=b.vy,tt=t;if(b.z>0.05||b.vz>0){const z=Math.max(0,b.z),tl=(b.vz+Math.sqrt(b.vz*b.vz+2*GRAV*z))/GRAV,ta=Math.min(tt,tl),f=(1-Math.exp(-0.25*ta))/0.25;x+=vx*f;y+=vy*f;const e=Math.exp(-0.25*ta)*(b.shot?0.85:0.62);vx*=e;vy*=e;tt-=ta;if(tt<=0)return{x,y,z:Math.max(0,z+b.vz*ta-0.5*GRAV*ta*ta)}}
+ const sp=Math.hypot(vx,vy);if(sp<0.05)return{x,y,z:0};const d=rollDist(sp,Math.min(tt,rollT(sp,0)));return{x:x+vx/sp*d,y:y+vy/sp*d,z:0}}
+/* the earliest point on the ball's path this player can get to */
+function intercept(p){const sp=SP(p)*0.95,rt=M.ball.to&&M.ball.to!==p?0.28:0.12;for(let t=0.05;t<=3.5;t+=0.05){const q=ballAt(t);const d=Math.hypot(q.x-p.x,q.y-p.y);if(q.z<1.9&&d<=sp*Math.max(0,t-rt)+0.8)return{x:clamp(q.x,0.5,PW-0.5),y:clamp(q.y,0.3,PL-0.3),t,z:q.z}}const q=ballAt(3.5);return{x:clamp(q.x,0.5,PW-0.5),y:clamp(q.y,0.3,PL-0.3),t:3.5,z:q.z}}
+/* offside: the second-last defender, the ball and the halfway line */
+function offLine(t){const ys=M.pl.filter(q=>q.team!==t).map(q=>q.y).sort((a,c)=>t===0?a-c:c-a);return ys.length>1?ys[1]:(t===0?0:PL)}
+function isOff(q,t,line,by){if(q.team!==t)return false;if(t===0?q.y>=PL/2:q.y<=PL/2)return false;return t===0?(q.y<line-0.3&&q.y<by-0.3):(q.y>line+0.3&&q.y>by+0.3)}
+function offsideSet(t,k){const line=offLine(t),by=M.ball.y;const st=new Set();for(const q of M.pl)if(q!==k&&isOff(q,t,line,by))st.add(q.pid);return st.size?st:null}
+function callOff(p){const b=M.ball;M.st.off=M.st.off||[0,0];M.st.off[p.team]++;b.offs=null;b.own=null;b.vx=b.vy=b.vz=0;const x=clamp(p.x,1,PW-1),y=clamp(p.y,1,PL-1);b.x=x;b.y=y;restart(1-p.team,x,y,false,'OFFSIDE','fk')}
 /* kicks */
-function kickBall(p,dx,dy,spd,vz,err,o){o=o||{};const b=M.ball;const a=Math.atan2(dy,dx)+(Math.random()-0.5)*err;b.own=null;b.vx=Math.cos(a)*spd;b.vy=Math.sin(a)*spd;b.vz=vz;b.z=Math.max(b.z,0.05);b.x=p.x+Math.cos(a)*0.7;b.y=p.y+Math.sin(a)*0.7;b.cool=0.25;b.lastP=p;b.last=p.team;b.id++;b.shot=!!o.shot;b.shR=p.sho;b.to=o.to||null;b.at=o.after?0.5:0;b.aiCurve=o.curve||0;p.kickT=0.28;puff(b.x,b.y,'#7a9a52',o.shot?7:4);p.ang=a;p.fx=Math.cos(a);p.fy=Math.sin(a);AU.kick(o.shot?1.1:spd/26)}
-function passTo(p,q,lofted,hum){const d=dist(p,q);let spd=lofted?clamp(9+d*0.42,12,23):clamp(11+d*0.72,13,27);if(hum)spd*=OPT.passPow;const T=d/spd;const lead=hum?0.95:0.85;const tx=q.x+q.vx*T*lead,ty=q.y+q.vy*T*lead;const vz=lofted?GRAV*(Math.hypot(tx-p.x,ty-p.y)/spd)/2*0.92:0;
- const err=(100-p.pas)*0.004*(hum?[1,0.35,0.05][OPT.passAcc]:(p.team===1&&!M.auto?1+(1-OPT.oppQ)*3:1));kickBall(p,tx-p.x,ty-p.y,spd,vz,err,{to:q});if(p.team===0){M.act=q;M.ccool=0.8}}
+function kickBall(p,dx,dy,spd,vz,err,o){o=o||{};const b=M.ball;const a=Math.atan2(dy,dx)+(Math.random()-0.5)*err;b.own=null;b.vx=Math.cos(a)*spd;b.vy=Math.sin(a)*spd;b.vz=vz;b.z=Math.max(b.z,0.05);b.x=p.x+Math.cos(a)*0.7;b.y=p.y+Math.sin(a)*0.7;b.cool=0.25;b.lastP=p;b.last=p.team;b.id++;b.shot=!!o.shot;b.shR=p.sho;b.to=o.to||null;b.toT=0;b.ft=0;b.cross=o.cross||null;b.at=o.after?0.5:0;b.aiCurve=o.curve||0;p.kickT=0.28;b.offs=(!o.shot&&!M.noOff)?offsideSet(p.team,p):null;M.noOff=false;if(M.sp&&M.sp.hold){M.sp.hold=false;M.sp.t=2.4}puff(b.x,b.y,'#7a9a52',o.shot?7:4);p.ang=a;p.fx=Math.cos(a);p.fy=Math.sin(a);AU.kick(o.shot?1.1:spd/26)}
+function passTo(p,q,lofted,hum,thru,cross){const t=p.team,dir=t===0?-1:1;let tx=q.x,ty=q.y,spd=14,vz=0;
+ for(let it=0;it<3;it++){const d=Math.max(2,Math.hypot(tx-p.x,ty-p.y));let T;
+  if(cross){T=clamp(0.85+d*0.02,1,1.5);vz=(2.0+0.5*GRAV*T*T)/T;spd=d*0.25/(1-Math.exp(-0.25*T))}
+  else if(lofted){T=clamp(0.85+d*0.025,1,2);vz=GRAV*T/2;spd=d*0.25/(1-Math.exp(-0.25*T))*0.9}
+  else{const va=clamp(5.5+d*0.11,6,10.5);spd=passSpeed(d,va);T=rollTimeTo(spd,d)}
+  const lead=cross?0:(hum?0.9:0.85);tx=q.x+q.vx*T*lead;ty=q.y+q.vy*T*lead+(thru?dir*thru:0)}
+ tx=clamp(tx,1,PW-1);ty=clamp(ty,0.8,PL-0.8);if(hum&&!cross)spd*=OPT.passPow;
+ const err=(100-p.pas)*(cross?0.0035:0.003)*(hum?[1,0.35,0.05][OPT.passAcc]:(t===1&&!M.auto?1+(1-OPT.oppQ)*3:1));
+ kickBall(p,tx-p.x,ty-p.y,spd,vz,err,{to:q,cross:cross?{x:tx,y:ty}:null});if(t===0){M.act=q;M.ccool=0.8}}
 function goalY(t){return t===0?-0.5:PL+0.5}
 function shootAt(p,tx,power,human){M.st.shots[p.team]++;const gy=goalY(p.team);const dg=Math.hypot(tx-p.x,gy-p.y);const spd=19+power*14+(p.sho-70)*0.08;const vz=0.8+power*(human?2.6:3.2)+(dg>24?2.2:dg>16?1:0)+Math.random()*(human?0.4:0.8);
  const em=human?(OPT.shotAssist?0.28:0.6):(p.team===1&&!M.auto?1.7/OPT.oppQ:1);kickBall(p,tx-p.x,gy-p.y,spd,vz,(100-p.sho)*0.0022*(0.5+power)*em,{shot:true,after:human,curve:human?0:(Math.random()-0.5)*(p.team===1&&!M.auto?2.5:6)})}
 function cornerX(p){const gk=M.pl.find(q=>q.gk&&q.team!==p.team);const side=gk&&gk.x>34?-1:gk&&gk.x<34?1:(p.x<34?1:-1);return 34+side*rnd(2.3,3.0)}
-function aiPass(p,any,onlyGood){const t=p.team,dir=t?1:-1;let best=null,bs=-1e9;const my=Math.min(8,nearOpp(p).d);
- for(const q of M.pl){if(q.team!==t||q===p||q.stun>0)continue;const d=dist(p,q);if(d<4||d>(any?65:42))continue;const prog=(q.y-p.y)*dir;let blk=0;for(const z of M.pl)if(z.team!==t&&segD(p,q,z)<1.7)blk++;const s=prog*0.6+Math.min(8,openness(q))*1.1-blk*(d>28?3:7)-d*0.05-(q.gk?20:0);if(s>bs){bs=s;best=q}}
- if(!best)return false;if(onlyGood&&bs<my*1.1+3)return false;const d=dist(p,best);let blk=0;for(const z of M.pl)if(z.team!==t&&segD(p,best,z)<1.7)blk++;passTo(p,best,d>30||blk>0);return true}
+/* an opponent genuinely in the passing lane: near the line and not just standing beside the passer or the receiver */
+function inLane(a,b,z){const vx=b.x-a.x,vy=b.y-a.y,d=Math.hypot(vx,vy)||1;{const ex=z.x-a.x,ey=z.y-a.y,e=Math.hypot(ex,ey);if(e<3&&(ex*vx+ey*vy)/(e*d||1)>0.8)return true}const v0=passSpeed(d,clamp(5.5+d*0.11,6,10.5));for(let f=0.12;f<=0.92;f+=0.08){const px=a.x+vx*f,py=a.y+vy*f;const tb=rollTimeTo(v0,d*f);const tz=Math.max(0,Math.hypot(z.x-px,z.y-py)-1)/(SP(z)*0.9)+0.3;if(tz<tb)return true}return false}
+function aiPass(p,any,onlyGood){const t=p.team,dir=t?1:-1;let best=null,bs=-1e9,bthru=0;const my=Math.min(8,nearOpp(p).d);const ln=M.ol?M.ol[t]:offLine(t);
+ for(const q of M.pl){if(q.team!==t||q===p||q.stun>0)continue;const d=dist(p,q);if(d<4||d>(any?65:42))continue;if(isOff(q,t,ln,p.y)&&Math.random()>0.1)continue;const prog=(q.y-p.y)*dir;let blk=0;for(const z of M.pl)if(z.team!==t&&inLane(p,q,z))blk++;if(blk&&d<20)continue;
+  const op=openness(q);let s=prog*0.5+Math.min(8,op)*1.3-blk*(d>28?4:8)-d*0.07-(q.gk?20:0)-(op<3?6:0)-((d>30||blk)&&op<6?8:0);let thru=0;
+  if(q.bd>0.55&&!q.gk){let room=99;for(const z of M.pl)if(z.team!==t){const ahead=(z.y-q.y)*dir;if(ahead>0&&ahead<14&&Math.abs(z.x-q.x)<6)room=Math.min(room,ahead)}if(room>7){thru=clamp(room*0.55,4,9);s+=3.5}}
+  if(s>bs){bs=s;best=q;bthru=thru}}
+ if(!best)return false;if(onlyGood&&bs<my*1.1+3)return false;const d=dist(p,best);let blk=0;for(const z of M.pl)if(z.team!==t&&inLane(p,best,z))blk++;passTo(p,best,d>34||blk>0,false,bthru);M.st.pas=M.st.pas||[0,0];M.st.pas[t]++;return true}
+function crossCorner(p){const box=M.pl.filter(q=>q.team===p.team&&q.spot&&q!==p);if(!box.length){kickBall(p,34-p.x,(p.team===0?8:PL-8)-p.y,20,9,0.15);return}const q=box.sort((a,c)=>(h3(a.pid+M.t)-h3(c.pid+M.t)))[0];passTo(p,q,true,p.team===0&&!M.auto,0,true);M.st.crs=(M.st.crs||0)+1}
 function aiOwn(p,dt){const t=p.team,gy=goalY(t);const dx=34-p.x,dy=gy-p.y,dg=Math.hypot(dx,dy);
- if(p.gk){p.hold=(p.hold==null?0.9:p.hold)-dt;p.dvx=p.dvy=0;if(p.hold<=0){p.hold=null;const dfs=M.pl.filter(q=>q.team===t&&!q.gk&&q.bd<0.3&&openness(q)>5).sort((a,c)=>openness(c)-openness(a));if(dfs.length)passTo(p,dfs[0],false,p.team===0);else if(!aiPass(p,true))kickBall(p,rnd(-14,14),t?40:-40,22,8,0.2)}return}
+ if(M.sp&&M.sp.hold&&M.sp.k==='corner'){p.dvx=p.dvy=0;M.sp.wait-=dt;if(M.sp.wait<=0)crossCorner(p);return}
+ if(p.gk){p.hold=(p.hold==null?rnd(1.6,2.6):p.hold)-dt;p.dvx=p.dvy=0;if(p.hold<=0){p.hold=null;const dfs=M.pl.filter(q=>q.team===t&&!q.gk&&q.bd<0.3&&openness(q)>5).sort((a,c)=>openness(c)-openness(a));if(dfs.length)passTo(p,dfs[0],false,p.team===0);else if(!aiPass(p,true))kickBall(p,rnd(-14,14),t?40:-40,22,8,0.2)}return}
  p.th=(p.th==null?0.5:p.th)-dt;const o=nearOpp(p);const hard=t===1&&!M.auto;
  let clear=true;for(const z of M.pl)if(z.team!==t&&!z.gk&&segD(p,{x:34,y:gy},z)<1.5)clear=false;
  if(dg<9||(dg<21&&Math.random()<dt*(clear?(hard?0.9*OPT.oppQ:1.5):0.35))||(dg<28&&p.sho>80&&Math.random()<dt*0.2)){shootAt(p,cornerX(p)+rnd(-1,1)*((95-p.sho)/14+(hard?1.6+(1-OPT.oppQ)*4:0)),rnd(0.6,1),false);return}
  if(Math.abs(p.x-34)>17&&Math.abs(gy-p.y)<22&&Math.random()<dt*1.6){const box=M.pl.filter(q=>q.team===t&&!q.gk&&Math.abs(q.y-gy)<18&&Math.abs(q.x-34)<12);if(box.length){passTo(p,pickR(box),true);return}}
- if(o.d<2.4&&p.th<=0){p.th=0.3;if(Math.random()<0.72&&aiPass(p,false))return}
+ if(o.d<2.4&&p.th<=0){p.th=0.35;if(Math.random()<0.5+(80-p.dri)*0.01&&aiPass(p,false))return}
  if(p.th<=0){p.th=rnd(0.5,1.5);if(aiPass(p,false,true))return}
  let vx=dx/dg,vy=dy/dg;for(const q of M.pl){if(q.team===t)continue;const ex=p.x-q.x,ey=p.y-q.y,d2=ex*ex+ey*ey;if(d2<49&&d2>0.01){const w=2.4/d2;vx+=ex*w;vy+=ey*w*0.5}}want(p,vx,vy,SP(p)*0.88)}
 function formPos(p){const b=M.ball,t=p.team;const prog=t===0?1-b.y/PL:b.y/PL;const poss=b.own?b.own.team:b.last;const line=t===0?(S.tac.line-1)*0.04:0;
- let d=p.bd*0.72+0.12+(prog-0.5)*0.5+(poss===t?0.07:-0.05)+line;if(poss===t&&p.bd>0.55)d+=0.06+Math.sin(M.t*0.004+p.seed)*0.03;d=clamp(d,0.04,0.94);const wob=poss===t?Math.sin(M.t*0.003+p.seed*1.7)*3:0;return[(p.bx*0.78+(b.x/PW)*0.22)*PW+wob,toY(t,d)]}
-function chasers(){const b=M.ball,m=new Map();const poss=b.own?b.own.team:-1;for(const t of[0,1]){if(poss===t)continue;const arr=M.pl.filter(p=>p.team===t&&!p.gk&&p.stun<=0&&(p!==M.act||M.auto)).sort((a,c)=>dist(a,b)-dist(c,b));const ks=(t===1||M.auto)?(poss===-1?[1]:[1,2]):(poss===-1?[]:S.tac.press===2?[1,2]:[2]);ks.forEach((k,i)=>{if(arr[i])m.set(arr[i],k)})}return m}
+ let d=p.bd*0.72+0.12+(prog-0.5)*0.5+(poss===t?0.07:-0.05)+line;if(poss===t&&p.bd>0.55)d+=0.06+Math.sin(M.t*0.004+p.seed)*0.03;d=clamp(d,0.04,0.94);const wob=poss===t?Math.sin(M.t*0.003+p.seed*1.7)*3:0;
+ let x=(p.bx*0.78+(b.x/PW)*0.22)*PW+wob,y=toY(t,d);
+ if(poss===t&&M.ol){const ln=M.ol[t];if(t===0){const lim=Math.min(ln,b.y)+0.6;if(y<lim&&y<PL/2)y=Math.min(PL/2,lim)}else{const lim=Math.max(ln,b.y)-0.6;if(y>lim&&y>PL/2)y=Math.max(PL/2,lim)}}
+ const k=p._fp?0.08:1;p._fp=p._fp||[x,y];p._fp[0]+=(x-p._fp[0])*k;p._fp[1]+=(y-p._fp[1])*k;return[clamp(p._fp[0],1,PW-1),clamp(p._fp[1],1,PL-1)]}
+function chasers(){const b=M.ball,m=new Map();const own=b.own,poss=own?own.team:-1;if((own&&own.gk)||(M.sp&&M.sp.hold))return m;
+ for(const t of[0,1]){if(poss===t)continue;const ai=t===1||M.auto;const arr=M.pl.filter(p=>p.team===t&&!p.gk&&p.stun<=0).sort((a,c)=>dist(a,b)-dist(c,b));const free=arr.filter(p=>ai||p!==M.act);
+  if(poss===-1){if(b.to&&b.to.team===t)continue;if(free[0])m.set(free[0],1);if(ai&&free[1]&&dist(free[1],b)<12)m.set(free[1],2)}
+  else{const userNearest=!ai&&arr[0]===M.act;if(!userNearest&&free[0])m.set(free[0],1);const cov=free.find(p=>!m.has(p));if(cov)m.set(cov,2)}}
+ return m}
 function gkPred(p,own){const b=M.ball;if(!(b.shot&&b.last!==p.team&&!b.own)||!b.vy)return null;const tK=(p.y-b.y)/b.vy,tG=(own-b.y)/b.vy;if(tG<=0)return null;const cur=b.z>0?(b.aiCurve||0):0;const at=t=>b.x+b.vx*t+0.5*cur*t*t;return{tK:Math.max(tK,0.02),xK:at(Math.max(tK,0)),tG,xG:at(tG),onT:Math.abs(at(tG)-34)<3.66+1.2}}
 const GKU=p=>p.team===0&&!M.auto;
 function gkAI(p,dt){const b=M.ball,own=p.team===0?PL:0;const dG=Math.hypot(b.x-34,b.y-own);
@@ -1783,13 +1873,25 @@ function gkAI(p,dt){const b=M.ball,own=p.team===0?PL:0;const dG=Math.hypot(b.x-3
  const bx=b.x-34,by=b.y-own,bd=Math.hypot(bx,by)||1;const out=clamp(bd*0.11,1.0,GKU(p)?4.2:4.8);let tx=34+bx/bd*out,ty=own+by/bd*out;tx=clamp(tx,GX0+0.6,GX1-0.6);if(bd>30)tx=34+(tx-34)*0.6;
  const opp1=nearest(1-p.team,b.x,b.y,false),myD=dist(p,b),oD=opp1?dist(opp1,b):99;const rush=(!b.own&&!b.shot&&dG<16&&Math.abs(b.y-own)<16.5&&nearest(p.team,b.x,b.y,false)===p&&myD<oD*1.3)||(b.own&&b.own.team!==p.team&&dG<(GKU(p)?7:8)&&Math.abs(b.x-34)<11);p.rushing=rush;if(rush){tx=b.x;ty=b.y}
  tx=clamp(tx,14,54);ty=p.team===0?clamp(ty,PL-16.5,PL):clamp(ty,0,16.5);seek(p,tx,ty,rush?1:0.9)}
-function aiMove(p,dt,ch){const b=M.ball;if(p.gk){gkAI(p,dt);return}
- if(b.to===p&&!b.own){const T=0.25;seek(p,b.x+b.vx*T,b.y+b.vy*T,1);return}
- if(ch.has(p)){const gy=p.team?0:PL;if(ch.get(p)===1)seek(p,b.x+b.vx*0.25,b.y+b.vy*0.25,1);else seek(p,b.x+(34-b.x)*0.3,b.y+(gy-b.y)*0.3,0.95);
-  if(b.own&&b.own.team!==p.team&&!(b.own.gk)&&p.slT<=0){const o=b.own,d=dist(p,b);const front=((p.x-o.x)*o.fx+(p.y-o.y)*o.fy)/Math.max(dist(p,o),0.01);if(d<2.6&&d>1.0&&front>-0.2&&Math.random()<dt*(0.5+p.def/200)){p.fx=(b.x-p.x)/d;p.fy=(b.y-p.y)/d;slide(p)}}return}
- const [tx,ty]=formPos(p);seek(p,tx,ty,dist(p,{x:tx,y:ty})>6?0.85:0.6)}
+function pressMove(p,o){const gy=p.team===0?PL:0;const dx=34-o.x,dy=gy-o.y,d=Math.hypot(dx,dy)||1;const T=Math.min(0.5,dist(p,o)/12);const ox=o.x+o.vx*T,oy=o.y+o.vy*T;let tx=ox+dx/d*0.9,ty=oy+dy/d*0.9;if(dist(p,o)<2.3&&(o.spd||0)<SP(o)*0.8){tx=M.ball.x;ty=M.ball.y}const e=Math.hypot(tx-p.x,ty-p.y);p.face=e<3?Math.atan2(o.y-p.y,o.x-p.x):null;const match=clamp((o.spd||0)/SP(p)+0.3,0.55,1);want(p,tx-p.x,ty-p.y,e<0.3?0:SP(p)*(e>4?1:Math.max(match,Math.min(1,e/3))))}
+function aiMove(p,dt,ch){const b=M.ball;if(p.gk){gkAI(p,dt);return}p.face=null;
+ /* the pass is meant for him: move onto the ball (crosses: attack the delivery point) */
+ if(b.to===p&&!b.own){if(b.cross){seek(p,b.cross.x,b.cross.y,1);return}const ip=intercept(p);seek(p,ip.x,ip.y,1);return}
+ /* a keeper has it: opponents drop out of the box and give him room */
+ if(b.own&&b.own.gk&&b.own.team!==p.team){const [tx,ty]=formPos(p);const gl=b.own.team===0?PL:0;let y=ty;if(Math.abs(y-gl)<21)y=gl===0?21:PL-21;seek(p,tx,y,0.6);return}
+ if(ch.has(p)){const k=ch.get(p),gy=p.team?0:PL;
+  if(k===1){if(b.own&&b.own.team!==p.team)pressMove(p,b.own);else if(b.cross)seek(p,b.cross.x,b.cross.y,1);else{const ip=intercept(p);const rc=b.to&&b.to.team!==p.team?b.to:null;if(rc&&ip.t>intercept(rc).t*0.8)pressMove(p,rc);else seek(p,ip.x,ip.y,1)}}
+  else{const tx=b.x+(34-b.x)*0.3,ty=b.y+(gy-b.y)*0.3;seek(p,tx,ty,0.9)}
+  if(b.own&&b.own.team!==p.team&&!(b.own.gk)&&p.slT<=0){const o=b.own,d=dist(p,b);const front=((p.x-o.x)*o.fx+(p.y-o.y)*o.fy)/Math.max(dist(p,o),0.01);if(d<2.4&&d>1.0&&front>-0.2&&Math.random()<dt*(0.35+p.def/250)){p.fx=(b.x-p.x)/d;p.fy=(b.y-p.y)/d;slide(p)}}return}
+ if(p.spot&&M.sp){seek(p,p.spot.x,p.spot.y,M.sp.hold?0.45:0.8);return}
+ const [tx,ty]=formPos(p);const dd=dist(p,{x:tx,y:ty});seek(p,tx,ty,dd>12?0.9:dd>5?0.72:0.5)}
 function inDir(){let ix=M.jx,iy=M.jy;const k=M.keys;if(k.l)ix--;if(k.r)ix++;if(k.u)iy--;if(k.d)iy++;const m=Math.hypot(ix,iy);return m>0.18?[ix/m,iy/m,true,Math.min(1,m)]:[0,0,false,0]}
-function human(p,dt){const [ix,iy,on,mag]=inDir();if(p.slT>0)return;if(on){p.face=Math.atan2(iy,ix);want(p,ix,iy,SP(p)*(M.ball.own===p?0.93:1)*clamp(mag*1.15,0.35,1))}else{p.face=null;p.dvx=p.dvy=0}}
+function human(p,dt){const b=M.ball;const [ix,iy,on,mag]=inDir();if(p.slT>0)return;
+ if(b.to===p&&!b.own){p.face=null;if(b.cross){seek(p,b.cross.x,b.cross.y,1);return}const ip=intercept(p);seek(p,ip.x,ip.y,1);return}
+ if(on){p.face=Math.atan2(iy,ix);want(p,ix,iy,SP(p)*(b.own===p?0.92:1)*clamp(mag*1.15,0.35,1));return}
+ p.face=null;if(b.own&&b.own.team!==p.team&&!b.own.gk&&dist(p,b.own)<16){pressMove(p,b.own);return}
+ if(!b.own&&!(b.to&&b.to.team!==p.team&&dist(b.to,b)<dist(p,b))&&dist(p,b)<14){const ip=intercept(p);seek(p,ip.x,ip.y,0.95);return}
+ p.dvx=p.dvy=0}
 function slide(p){if(p.slT>0||p.stun>0)return;const b=M.ball;let fx=p.fx,fy=p.fy;if(p.team===0&&!M.auto){const [ix,iy,on]=inDir();if(on){fx=ix;fy=iy}}const dx=b.x+b.vx*0.2-p.x,dy=b.y+b.vy*0.2-p.y,dd=Math.hypot(dx,dy)||1;if(dd<5&&(fx*dx+fy*dy)/dd>0.6){fx=fx*0.4+dx/dd*0.6;fy=fy*0.4+dy/dd*0.6;const m=Math.hypot(fx,fy);fx/=m;fy/=m}p.fx=fx;p.fy=fy;p.ang=Math.atan2(fy,fx);p.slT=0.5;const s=12;p.vx=p.dvx=fx*s;p.vy=p.dvy=fy*s;AU.burst&&AU.ctx&&AU.burst(0.25,0.25,600,0.8)}
 /* buttons: A = pass (hold for a lofted ball) or slide tackle; B = shoot (hold for power) or switch */
 function pressA(){if(M&&M.intro>0)return;if(!M||M.fr>0||M.paused||M.done)return;const p=M.act,b=M.ball;if(!p)return;if(b.own===p)M.chg={k:'A',t:0};else slide(p)}
@@ -1797,13 +1899,14 @@ function releaseA(){if(M&&M.intro>0)return;if(!M||!M.chg||M.chg.k!=='A')return;c
  const [ix,iy,on]=inDir();const dx=on?ix:p.fx,dy=on?iy:p.fy;const cone=OPT.passAcc>=1?0.34:0.55;let best=null,bs=-1e9;
  for(const q of M.pl){if(q.team!==0||q===p)continue;const vx=q.x-p.x,vy=q.y-p.y,d=Math.hypot(vx,vy);if(d<2.5||d>55)continue;const cs=(vx*dx+vy*dy)/d;if(cs<cone)continue;const s=cs*4-d/(OPT.passAcc?36:26)+Math.min(8,openness(q))*0.12;if(s>bs){bs=s;best=q}}
  if(!best&&OPT.passAcc>=1)for(const q of M.pl){if(q.team!==0||q===p||q.gk)continue;const vx=q.x-p.x,vy=q.y-p.y,d=Math.hypot(vx,vy);if(d<2.5||d>45)continue;const cs=(vx*dx+vy*dy)/d;if(cs<-0.05)continue;const s=cs*2-d/20;if(s>bs){bs=s;best=q}}
+ if(M.sp&&M.sp.hold&&M.sp.k==='corner'){const box=M.pl.filter(q=>q.team===0&&q.spot);let tgt=best&&best.spot?best:null;if(!tgt&&box.length)tgt=box.sort((a,c)=>{const va=(a.x-p.x)*dx+(a.y-p.y)*dy,vc=(c.x-p.x)*dx+(c.y-p.y)*dy;return vc/Math.hypot(c.x-p.x,c.y-p.y)-va/Math.hypot(a.x-p.x,a.y-p.y)})[0];if(tgt){passTo(p,tgt,true,true,0,hold<0.5);return}}
  const lofted=hold>0.22;if(best)passTo(p,best,lofted,true);else kickBall(p,dx,dy,(lofted?18:17)*OPT.passPow,lofted?8:0,0.04)}
 function pressB(){if(M&&M.intro>0)return;if(!M||M.fr>0||M.paused||M.done)return;const p=M.act,b=M.ball;if(!p)return;if(b.own===p)M.chg={k:'B',t:0};else{const arr=M.pl.filter(q=>q.team===0&&!q.gk&&q!==p).sort((a,c)=>dist(a,b)-dist(c,b));if(arr[0]){M.act=arr[0];M.ccool=1}}}
 function releaseB(){if(M&&M.intro>0)return;if(!M||!M.chg||M.chg.k!=='B')return;const p=M.act,b=M.ball;const hold=M.chg.t;M.chg=null;if(!p||b.own!==p)return;const [ix]=inDir();const power=clamp(0.45+hold*1.3,0.45,1);
  const tx=Math.abs(ix)>0.3?34+Math.sign(ix)*(OPT.shotAssist?2.9:3.2):(OPT.shotAssist?cornerX(p):34+rnd(-2,2));shootAt(p,tx+(OPT.shotAssist?0:rnd(-1,1)*(95-p.sho)/28),power,true)}
 const btnA=()=>{pressA();releaseA()},btnB=()=>{pressB();releaseB()};
 function foul(q,o){const b=M.ball;b.own=null;b.vx=b.vy=b.vz=0;q.slT=0;q.stun=0.6;q.lying=0.5;o.stun=0.5;o.lying=0.5;AU.whistle(1);M.st.fouls=M.st.fouls||[0,0];M.st.fouls[q.team]++;q.yc=(q.yc||0);const bad=Math.random()<(q.lastSlideBehind?0.45:0.15);let lbl='FOUL!';if(bad){q.yc++;lbl='YELLOW CARD · '+q.n.toUpperCase()}
- const gy=goalY(o.team),inBox=Math.abs(o.x-34)<20.16&&Math.abs(o.y-gy)<16.5;const fx=clamp(o.x,1,PW-1),fy=inBox?gy+(o.team===0?17.5:-17.5):clamp(o.y,1,PL-1);b.x=fx;b.y=fy;restart(o.team,fx,fy,false,null);banner(lbl,1.4);M.fkT=o.team}
+ const gy=goalY(o.team),inBox=Math.abs(o.x-34)<20.16&&Math.abs(o.y-gy)<16.5;const fx=clamp(o.x,1,PW-1),fy=inBox?gy+(o.team===0?17.5:-17.5):clamp(o.y,1,PL-1);b.x=fx;b.y=fy;restart(o.team,fx,fy,false,null,'fk');banner(lbl,1.4);M.fkT=o.team}
 function tackles(dt){const o=M.ball.own;if(!o||o.gk)return;for(const q of M.pl){if(q.team===o.team||q.stun>0||q.gk)continue;const d=dist(q,o),b=M.ball;const db=Math.hypot(q.x-b.x,q.y-b.y);
   /* sliding: win it cleanly if you reach the ball first; clatter the man from behind or miss the ball and it's a foul */
   if(q.slT>0){if(q.tkd===b.id+'s'+o.pid)continue;
@@ -1819,21 +1922,40 @@ function saveTry(p,sp){const b=M.ball;M.st.saveTry++;const lat=Math.abs(b.x-p.x)
  if(Math.random()<ch){const u=GKU(p);if(sp<(u?31:27)&&Math.random()<(u?0.85:0.7)&&b.z<2.6){take(p);p.cel=0;p.dive=0;p.stun=0}else{const side=b.x<34?-1:1;const toLine=p.team===0?1:-1;const corner=Math.random()<(u?0.7:0.5);b.vx=side*rnd(10,15);b.vy=corner?toLine*rnd(3,7):-toLine*rnd(1,3);b.vz=rnd(3,6);if(u){p.dive=Math.min(p.dive,0.05);p.lying=0.12}b.shot=false;b.last=p.team;b.lastP=p;b.id++;AU.kick(0.6);puff(b.x,b.y,'#e8e8e8',6)}AU.ooh();return true}return false}
 function ballPhys(dt){const b=M.ball;
  if(b.at>0&&b.lastP&&b.lastP.team===0&&!M.auto){b.at-=dt;const [ix,iy]=inDir();b.vx+=ix*15*dt;b.vz+=iy*16*dt}if(b.aiCurve){b.vx+=b.aiCurve*dt;if(b.z<=0)b.aiCurve=0}
- b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.z>0||b.vz>0){b.vz-=GRAV*dt;b.z+=b.vz*dt;if(b.z<=0){b.z=0;if(b.vz<-3){b.vz=-b.vz*0.42;AU.kick(0.12)}else b.vz=0}}
- const f=b.z>0.05?Math.exp(-0.25*dt):Math.exp(-(1.15-pq()*0.035)*dt);b.vx*=f;b.vy*=f;const sp=Math.hypot(b.vx,b.vy);if(sp<0.35&&b.z<=0){b.vx=b.vy=0}b.roll+=sp*dt*1.5;if(b.shot&&sp<11)b.shot=false;
+ b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.z>0||b.vz>0){b.vz-=GRAV*dt;b.z+=b.vz*dt;if(b.z<=0){b.z=0;if(b.vz<-3){b.vz=-b.vz*0.38;const k=b.shot?0.85:0.62;b.vx*=k;b.vy*=k;AU.kick(0.12)}else{b.vz=0;if(!b.shot){b.vx*=0.8;b.vy*=0.8}}}}
+ if(b.z>0.05){const f=Math.exp(-0.25*dt);b.vx*=f;b.vy*=f}else{const s0=Math.hypot(b.vx,b.vy);if(s0>0){const ns=Math.max(0,s0-(BA()+BC*s0)*dt);b.vx*=ns/s0;b.vy*=ns/s0}}const sp=Math.hypot(b.vx,b.vy);b.toT=(b.toT||0)+dt;b.ft=(b.ft||0)+dt;if(b.to&&(b.toT>4||(sp<0.5&&b.z<=0&&b.toT>0.6&&dist(b.to,b)>6)))b.to=null;if(sp<0.35&&b.z<=0){b.vx=b.vy=0}b.roll+=sp*dt*1.5;if(b.shot&&sp<11)b.shot=false;
  for(const p of M.pl){if(p.stun>0&&!(p.slT>0)&&!(p.gk&&p.lying>0))continue;if(b.cool>0&&p===b.lastP)continue;const d=dist(p,b);
   if(p.gk&&d<(p.dive>0?(GKU(p)?3.4:3.0):(GKU(p)?2.5:2.2))&&b.z<3.0){if(b.shot&&p.team!==b.last){if(p.tk===b.id)continue;p.tk=b.id;if(saveTry(p,sp))return;continue}take(p);return}
-  if(b.z>1.3&&b.z<2.9&&d<1.25&&!p.gk&&p.tk!==b.id){p.tk=b.id;p.jumpT=0.35;const gy=goalY(p.team);if(Math.abs(gy-p.y)<22){kickBall(p,cornerX(p)-p.x,gy-p.y,17,1.2,0.25,{shot:true})}else{const mate=M.pl.filter(q=>q.team===p.team&&q!==p&&!q.gk).sort((a,c)=>(p.team?c.y-a.y:a.y-c.y))[0];if(mate&&Math.random()<0.6)kickBall(p,mate.x-p.x,mate.y-p.y,14,3,0.3);else kickBall(p,p.fx,p.fy,13,3,0.3)}return}
+  if(b.z>1.3&&b.z<2.9&&d<1.25&&!p.gk&&p.tk!==b.id&&b.vz<1.5&&!(p.hdT>M.t)){p.hdT=M.t+25;if(b.offs&&b.offs.has(p.pid)&&p.team===b.last){callOff(p);return}if(p.team!==b.last)b.offs=null;p.tk=b.id;p.jumpT=0.35;const gy=goalY(p.team);if(Math.abs(gy-p.y)<22){M.st.shots[p.team]++;M.st.hd=(M.st.hd||0)+1;kickBall(p,cornerX(p)+rnd(-1.5,1.5)-p.x,gy-p.y,15+(p.r-70)*0.15,0.6,0.18+(85-p.r)*0.004,{shot:true})}else if(Math.abs((p.team===0?PL:0)-p.y)<18&&Math.abs(p.x-34)<22){const out=p.team===0?-1:1;if(Math.random()<0.3){kickBall(p,(p.x<34?-1:1)*rnd(4,8),-out*rnd(3,6),12,2.5,0.3)}else kickBall(p,(p.x<34?-1:1)*rnd(6,14),out*rnd(10,18),16,5,0.35)}
+  else{const mate=M.pl.filter(q=>q.team===p.team&&q!==p&&!q.gk).sort((a,c)=>(p.team?c.y-a.y:a.y-c.y))[0];if(mate&&Math.random()<0.6)kickBall(p,mate.x-p.x,mate.y-p.y,14,3,0.3);else kickBall(p,p.fx,p.fy,13,3,0.3)}return}
   if(b.z>1.0||d>(p.slT>0?1.4:1.0))continue;
   if(b.shot&&p.team===b.last)continue;
-  if(b.shot){if(p.tk===b.id)continue;p.tk=b.id;if(Math.random()<0.32){b.vx*=-0.3;b.vy*=-0.3;b.vz=2;b.shot=false;b.last=p.team;b.lastP=p;b.id++;AU.kick(0.5);AU.ooh()}continue}
+  if(b.shot){if(p.tk===b.id)continue;p.tk=b.id;if(Math.random()<0.32){b.vx*=-0.3;b.vy*=-0.3;b.vz=2;b.shot=false;b.last=p.team;b.lastP=p;b.offs=null;b.id++;AU.kick(0.5);AU.ooh()}continue}
   if(sp>21&&p.team!==b.last){if(p.tk===b.id)continue;p.tk=b.id;if(Math.random()>0.5)continue}
+  if(sp>11&&p.team!==b.last&&(b.ft||0)<0.3){if(p.tk===b.id)continue;p.tk=b.id;if(Math.random()>0.35)continue}
   if(p.slT>0){b.vx=p.fx*9;b.vy=p.fy*9;b.last=p.team;b.lastP=p;b.cool=0.12;b.id++;AU.kick(0.35);return}
   take(p);return}}
-function restart(t,x,y,gk,lbl){const b=M.ball;Object.assign(b,{vx:0,vy:0,vz:0,z:0,shot:false,to:null,at:0});let p=gk?M.pl.find(q=>q.team===t&&q.gk):nearest(t,x,y,true);if(!p)p=nearest(t,x,y,false);const far=Math.hypot(p.x-x,p.y-y);p.go={x,y};b.x=x;b.y=y;take(p);b.x=x;b.y=y;const n=Math.hypot(34-x,52.5-y)||1;p.fx=(34-x)/n;p.fy=(52.5-y)/n;p.ang=Math.atan2(p.fy,p.fx);for(const q of M.pl)if(q!==p){const d=Math.hypot(q.x-x,q.y-y)||1;if(q.team!==t&&d<5)q.go={x:clamp(q.x+(q.x-x)/d*(5.2-d),0.5,PW-0.5),y:clamp(q.y+(q.y-y)/d*(5.2-d),0,PL)}}M.fr=clamp(far/10,0.8,1.8);M.after=()=>{for(const q of M.pl)if(q.go){q.x=q.go.x;q.y=q.go.y;q.go=null}const o=M.ball.own;if(o){M.ball.x=o.x+o.fx*0.85;M.ball.y=o.y+o.fy*0.85}};if(lbl){banner(lbl,0.9);AU.whistle(1)}}
+function restart(t,x,y,gk,lbl,kind){const b=M.ball;Object.assign(b,{vx:0,vy:0,vz:0,z:0,shot:false,to:null,at:0,offs:null,cross:null});M.sp=null;for(const q of M.pl)q.spot=null;
+ let p=gk?M.pl.find(q=>q.team===t&&q.gk):nearest(t,x,y,true);if(!p)p=nearest(t,x,y,false);const far=Math.hypot(p.x-x,p.y-y);p.go={x,y};b.x=x;b.y=y;M.restarting=1;take(p);M.restarting=0;b.x=x;b.y=y;
+ const n=Math.hypot(34-x,52.5-y)||1;p.fx=(34-x)/n;p.fy=(52.5-y)/n;p.ang=Math.atan2(p.fy,p.fx);
+ for(const q of M.pl)if(q!==p){const d=Math.hypot(q.x-x,q.y-y)||1;if(q.team!==t&&d<9.15&&kind!=='throw')q.go={x:clamp(q.x+(q.x-x)/d*(9.4-d),0.5,PW-0.5),y:clamp(q.y+(q.y-y)/d*(9.4-d),0,PL)};else if(q.team!==t&&d<4)q.go={x:clamp(q.x+(q.x-x)/d*(4.2-d),0.5,PW-0.5),y:clamp(q.y+(q.y-y)/d*(4.2-d),0,PL)}}
+ M.noOff=kind==='corner'||kind==='throw'||kind==='goalkick';M.fr=clamp(far/10,0.8,1.8);
+ if(kind==='corner')setCorner(t,p,x);
+ if(kind==='goalkick'){const gl=t===0?PL:0;for(const q of M.pl)if(q.team!==t&&Math.abs(q.y-gl)<20)q.go={x:q.x,y:gl===0?21:PL-21}}
+ M.after=()=>{for(const q of M.pl)if(q.go){q.x=q.go.x;q.y=q.go.y;q.vx=q.vy=q.dvx=q.dvy=0;q.go=null}const o=M.ball.own;if(o){const tx=kind==='corner'?34:o.gk?34:34,ty=kind==='corner'?(o.y<PL/2?11:PL-11):52.5;o.ang=Math.atan2(ty-o.y,tx-o.x);o.fx=Math.cos(o.ang);o.fy=Math.sin(o.ang);o.face=null;M.ball.x=clamp(o.x+o.fx*0.6,0.2,PW-0.2);M.ball.y=clamp(o.y+o.fy*0.6,0.2,PL-0.2)}};if(lbl){banner(lbl,0.9);AU.whistle(1)}}
+/* corner routine: the big men attack the near post, far post, penalty spot and six-yard box; defenders mark goal-side, one on the near post, one on the edge */
+function setCorner(t,tk,x){const gy=t===0?0:PL,sg=t===0?1:-1,side=x<34?-1:1;
+ const spots=[[34+side*3.2,gy+sg*5],[34-side*3.5,gy+sg*6.5],[34+side*0.5,gy+sg*10.5],[34-side*0.5,gy+sg*4],[34+side*1.5,gy+sg*13.5],[34-side*7,gy+sg*15.5]];
+ const att=M.pl.filter(q=>q.team===t&&q!==tk&&!q.gk);const cbs=att.filter(q=>q.pos==='CB').slice(0,2);const fw=att.filter(q=>!cbs.includes(q)).sort((a,c)=>c.bd-a.bd);const box=[...fw.slice(0,3),...cbs,...fw.slice(3)].slice(0,6);
+ box.forEach((q,i)=>{const s=spots[i];q.spot={x:s[0]+rnd(-0.5,0.5),y:s[1]+rnd(-0.5,0.5)};q.go={x:q.spot.x,y:q.spot.y}});
+ const def=M.pl.filter(q=>q.team!==t&&!q.gk);const used=new Set();
+ for(const a of box){let best=null,bd=1e9;for(const d of def){if(used.has(d))continue;const e=Math.hypot(d.x-a.spot.x,d.y-a.spot.y);if(e<bd){bd=e;best=d}}if(best){used.add(best);best.spot={x:a.spot.x+(34-a.spot.x)*0.1,y:a.spot.y-sg*0.9};best.go={x:best.spot.x,y:best.spot.y}}}
+ const rest=def.filter(d=>!used.has(d)).sort((a,c)=>Math.abs(a.y-gy)-Math.abs(c.y-gy));if(rest[0]){rest[0].spot={x:34+side*4.2,y:gy+sg*1.2};rest[0].go={x:rest[0].spot.x,y:rest[0].spot.y}}if(rest[1]){rest[1].spot={x:34-side*2,y:gy+sg*18.5};rest[1].go={x:rest[1].spot.x,y:rest[1].spot.y}}
+ const g=M.pl.find(q=>q.gk&&q.team!==t);if(g)g.go={x:34+side*0.9,y:gy+sg*0.7};
+ M.sp={k:'corner',team:t,hold:true,t:0,wait:rnd(1.0,1.8),auto:7};M.fr=Math.max(M.fr,1.8);M.st.cor=M.st.cor||[0,0];M.st.cor[t]++}
 function bounds(){const b=M.ball;if(b.x>=0&&b.x<=PW&&b.y>=0&&b.y<=PL)return;if(b.own){b.last=b.own.team;b.lastP=b.own;b.own=null}
- if(b.y<0||b.y>PL){const top=b.y<0;if(b.x>GX0&&b.x<GX1&&b.z<2.44){goal(top?0:1);return}const att=top?0:1;if(b.shot||Math.abs(b.x-34)<9)AU.ooh();if(b.last===att)restart(1-att,34,att===0?5.5:PL-5.5,true,'GOAL KICK');else restart(att,b.x<34?0.6:PW-0.6,top?0.6:PL-0.6,false,'CORNER');return}
- restart(1-b.last,clamp(b.x,0.4,PW-0.4),clamp(b.y,1,PL-1),false,'THROW-IN')}
+ if(b.y<0||b.y>PL){const top=b.y<0;if(b.x>GX0&&b.x<GX1&&b.z<2.44){goal(top?0:1);return}const att=top?0:1;if(b.shot||Math.abs(b.x-34)<9)AU.ooh();if(b.last===att)restart(1-att,34,att===0?5.5:PL-5.5,true,'GOAL KICK','goalkick');else restart(att,b.x<34?0.6:PW-0.6,top?0.6:PL-0.6,false,'CORNER','corner');return}
+ restart(1-b.last,clamp(b.x,0.4,PW-0.4),clamp(b.y,1,PL-1),false,'THROW-IN','throw')}
 function banner(t,d){M.banT=t;M.ban=d||2}
 function goal(team){const b=M.ball;M.sc[team]++;const sp=b.lastP;const og=!sp||sp.team!==team;M.ev.push({m:clamp(Math.ceil(M.t/60),1,90),team,pid:sp?sp.pid:null,og});banner(og?'OWN GOAL!':'GOAL!',2.6);AU.roar();M.pop={t:4,txt:(sp?sp.n:'')+(og?' (og) ':' ')+clamp(Math.ceil(M.t/60),1,90)+"'",team};M.net={top:team===0,t:1.2};M.shake=0.5;
  if(sp&&!og){sp.cel=2.6}for(const p of M.pl)if(p.team===team&&!p.gk)p.cel=Math.max(p.cel,1.4);b.own=null;b.vx*=0.15;b.vy*=0.15;M.fr=2.8;M.after=()=>kickoff(1-team)}
@@ -1844,14 +1966,15 @@ function step(dt){if(M.intro>0){M.intro-=dt;return}const b=M.ball;if(M.ban>0)M.b
  if(M.half===1&&M.t>=2700){M.t=2700;M.half=2;banner('HALF TIME',2);AU.whistle(2,true);M.fr=2;M.after=()=>kickoff(1);return}
  if(M.t>=5400){M.t=5400;banner('FULL TIME',2.4);AU.whistle(3,true);M.fr=2.4;M.after=endPlay;return}
  if(M.chg){M.chg.t+=dt;if(M.chg.k==='B'&&M.chg.t>=0.55)releaseB();else if(M.chg.k==='A'&&M.chg.t>=0.7)releaseA()}
- if(b.cool>0)b.cool-=dt;M.ccool-=dt;const own=b.own;
- if(own&&own.team===0)M.act=own;else if(!M.act||M.ccool<=0){const n=nearest(0,b.x,b.y,true);if(!M.act||M.act.gk||dist(n,b)<dist(M.act,b)-3){if(M.act!==n)M.ccool=0.45;M.act=n}}
+ if(b.cool>0)b.cool-=dt;M.ccool-=dt;const own=b.own;M.ol=[offLine(0),offLine(1)];
+ if(M.sp){if(M.sp.hold){if(b.own&&b.own.team===0&&!M.auto){M.sp.auto-=dt;if(M.sp.auto<=0)crossCorner(b.own)}}else{M.sp.t-=dt;if(M.sp.t<=0){M.sp=null;for(const q of M.pl)q.spot=null}}}
+ if(own&&own.team===0)M.act=own;else if(!M.act||M.ccool<=0){const n=nearest(0,b.x,b.y,true);const oppBall=b.own&&b.own.team===1;if(!M.act||M.act.gk||dist(n,b)<dist(M.act,b)-(oppBall?2:3)){if(M.act!==n)M.ccool=oppBall?0.35:0.45;M.act=n}}
  const ch=chasers();
  for(const p of M.pl){if(p.slT>0){p.slT-=dt;const dk=Math.exp(-dt*3.2);p.dvx*=dk;p.dvy*=dk;p.vx=p.dvx;p.vy=p.dvy;p.x=clamp(p.x+p.vx*dt,0.3,PW-0.3);p.y=clamp(p.y+p.vy*dt,-0.6,PL+0.6);if(p.slT<=0){p.stun=0.3;p.lying=0.3;p.dvx=p.dvy=p.vx=p.vy=0}continue}
   if(p.stun>0){p.stun-=dt;p.dvx=p.dvy=0;integrate(p,dt);continue}
   if(p===b.own&&(p.team===1||M.auto))aiOwn(p,dt);else if(p===M.act&&!M.auto)human(p,dt);else aiMove(p,dt,ch);if(!(p.dive>0))integrate(p,dt,p===M.act);else{p.x=clamp(p.x+p.vx*dt,0.3,PW-0.3)}}
  separate();
- if(b.own){const o=b.own;const tx=o.x+o.fx*0.85,ty=o.y+o.fy*0.85;const k=1-Math.exp(-dt*16);b.x+=(tx-b.x)*k;b.y+=(ty-b.y)*k;b.z=0;b.vx=o.vx;b.vy=o.vy;b.roll+=Math.hypot(o.vx,o.vy)*dt*1.5;tackles(dt)}else ballPhys(dt);
+ if(b.own&&M.sp&&M.sp.hold&&b.own.spd<0.3){const o=b.own;b.x=clamp(o.x+o.fx*0.6,0.2,PW-0.2);b.y=clamp(o.y+o.fy*0.6,0.2,PL-0.2);b.vx=b.vy=0}else if(b.own){const o=b.own;const rf=Math.min(1,(o.spd||0)/(SP(o)+0.01));const off=o.gk&&!o.spd?0.5:0.55+rf*0.5+Math.max(0,Math.sin(o.an*1.25))*rf*0.25;const tx=o.x+o.fx*off,ty=o.y+o.fy*off;const k=1-Math.exp(-dt*14);b.x+=(tx-b.x)*k;b.y+=(ty-b.y)*k;b.z=0;b.vx=o.vx;b.vy=o.vy;b.roll+=Math.hypot(o.vx,o.vy)*dt*1.5;tackles(dt)}else ballPhys(dt);
  if(M.fr<=0)bounds();
  for(const f of M.fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.t-=dt}M.fx=M.fx.filter(f=>f.t>0);if(M.fx.length>120)M.fx.splice(0,M.fx.length-120);
  {const sp=Math.hypot(b.vx,b.vy);if(!b.own&&(sp>15||b.z>0.6)){M.trail.push([b.x,b.y,b.z]);if(M.trail.length>7)M.trail.shift()}else if(M.trail.length)M.trail.shift()}
@@ -1973,7 +2096,7 @@ function skipRest(){const f=(5400-M.t)/5400;if(f>0){const us=myStr(M.home),os=D.
  for(let i=0;i<a;i++){M.sc[0]++;M.ev.push({m:ri(m0,90),team:0,pid:scorer(S.lineup)})}for(let i=0;i<b;i++){M.sc[1]++;M.ev.push({m:ri(m0,90),team:1,pid:scorer(D.xi[M.opp])})}M.ev.sort((x,y)=>x.m-y.m)}endPlay()}
 const KEYS={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d'};
 function bindInput(){
- window.__AU=AU;if(/[?&]debug=1/.test(location.search))window.__G={advance,simUser,userFx,LGm,D};try{Object.defineProperty(window,'__M',{get:()=>M,configurable:true});Object.defineProperty(window,'__S',{get:()=>S,configurable:true});window.__R=()=>render()}catch(e){}const chip=()=>{const c=$('#sndchip');if(c)c.hidden=AU.running()||!(AU.on.sfx||AU.on.music)};setInterval(chip,1000);
+ window.__AU=AU;if(/[?&]debug=1/.test(location.search))window.__G={advance,simUser,userFx,LGm,D,step:dt=>step(dt),startPlay:()=>startPlay(),passTo:(a,b,l)=>passTo(a,b,l),take:p=>take(p),avatar:(p,s)=>avatar(p,s),get M(){return M}};try{Object.defineProperty(window,'__M',{get:()=>M,configurable:true});Object.defineProperty(window,'__S',{get:()=>S,configurable:true});window.__R=()=>render()}catch(e){}const chip=()=>{const c=$('#sndchip');if(c)c.hidden=AU.running()||!(AU.on.sfx||AU.on.music)};setInterval(chip,1000);
  const unlock=()=>{if(AU.init()){if(!S&&!M)AU.musicOn(true);else if(M&&!M.done&&!AU.crowdOn)AU.crowdStart();const el=document.querySelector('.sndst');if(el)el.textContent=AU.status();setTimeout(chip,250)}};for(const ev of['pointerdown','pointerup','touchstart','touchend','mousedown','click','keydown'])window.addEventListener(ev,unlock,{capture:true,passive:true});
  document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden){try{AU.ctx.suspend()}catch(e){}if(AU.el)try{AU.el.pause()}catch(e){}}else AU.wake()});window.addEventListener('pageshow',()=>{if(AU.ctx)AU.wake()});
  window.addEventListener('keydown',e=>{if(!M||M.done)return;if(KEYS[e.key]){M.keys[KEYS[e.key]]=1;e.preventDefault()}else if(!e.repeat&&'xXkK'.includes(e.key)){pressA();e.preventDefault()}else if(!e.repeat&&(e.key===' '||'zZjJ'.includes(e.key))){pressB();e.preventDefault()}else if(e.key==='Escape'||e.key==='p'||e.key==='P')ACT.mpause()});
