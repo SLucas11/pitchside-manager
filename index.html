@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.json"><script>window.PSAPP={version:"1.6.0",installed:function(){var m=window.matchMedia;return navigator.standalone===true||!!(m&&(m("(display-mode: fullscreen)").matches||m("(display-mode: standalone)").matches||m("(display-mode: minimal-ui)").matches))||/[?&]src=app/.test(location.search)},updBtn:function(big){return big?'<button class="btn tall ghost" data-upd><span>⟳ Update game</span><small>Version '+PSAPP.version+' · check for a new version</small></button>':'<button class="btn ghost" data-upd>⟳ Check for updates</button><span class="sndst mute">Version '+PSAPP.version+'</span>'}}</script><meta name="theme-color" content="#061634"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pitchside"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.json"><script>window.PSAPP={version:"1.7.0",installed:function(){var m=window.matchMedia;return navigator.standalone===true||!!(m&&(m("(display-mode: fullscreen)").matches||m("(display-mode: standalone)").matches||m("(display-mode: minimal-ui)").matches))||/[?&]src=app/.test(location.search)},updBtn:function(big){return big?'<button class="btn tall ghost" data-upd><span>⟳ Update game</span><small>Version '+PSAPP.version+' · check for a new version</small></button>':'<button class="btn ghost" data-upd>⟳ Check for updates</button><span class="sndst mute">Version '+PSAPP.version+'</span>'}}</script><meta name="theme-color" content="#061634"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pitchside"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Pitchside Manager</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1125,12 +1125,12 @@ const FORMS={
 '4-1-4-1':[['GK',.5,.02],['RB',.86,.24],['CB',.62,.17],['CB',.38,.17],['LB',.14,.24],['CDM',.5,.34],['RW',.86,.56],['CM',.62,.5],['CM',.38,.5],['LW',.14,.56],['ST',.5,.79]],
 '3-5-2':[['GK',.5,.02],['CB',.72,.19],['CB',.5,.16],['CB',.28,.19],['RB',.9,.48],['CDM',.5,.36],['CM',.67,.5],['CM',.33,.5],['LB',.1,.48],['ST',.6,.78],['ST',.4,.78]],
 '5-3-2':[['GK',.5,.02],['RB',.9,.3],['CB',.7,.18],['CB',.5,.16],['CB',.3,.18],['LB',.1,.3],['CM',.7,.46],['CDM',.5,.4],['CM',.3,.46],['ST',.6,.75],['ST',.4,.75]]};
-const ROLES=[['am','Assistant Manager',1,'Lifts the team on match day'],['ftc','First-Team Coach',3,'Speeds up player development'],['gkc','Goalkeeping Coach',1,'Develops your keepers'],['fit','Fitness Coach',2,'Faster recovery between games'],['phy','Physio',3,'Fewer and shorter injuries'],['ana','Data Analyst',2,'Opposition analysis on match day'],['hoy','Head of Youth Development',1,'Better youth intakes'],['yc','Youth Coach',3,'Develops academy players'],['cs','Chief Scout',1,'Sharper potential estimates'],['sc','Scout',6,'Covers a region and finds talent']];
+const ROLES=[['am','Assistant Manager',1,'Lifts the team on match day'],['ftc','First-Team Coach',3,'Speeds up player development'],['gkc','Goalkeeping Coach',1,'Develops your keepers'],['fit','Fitness Coach',2,'Faster recovery between games'],['phy','Physio',3,'Fewer and shorter injuries'],['ana','Data Analyst',2,'Opposition analysis on match day'],['hoy','Head of Youth Development',1,'Bigger, better intakes and more wonderkids'],['yc','Youth Coach',3,'Develops academy players faster, lifts intake quality'],['cs','Chief Scout',1,'Sharper potential estimates'],['sc','Scout',6,'Covers a region and finds talent']];
 const ROLEm={};for(const r of ROLES)ROLEm[r[0]]=r;
 const REG=['UK & Ireland','Spain','Italy','Germany','France','Netherlands','Portugal','Belgium','Central Europe','Scandinavia','Eastern Europe','Turkey & Greece','South America','North America','West Africa','North Africa','Middle East','East Asia'];
 const REGNAT={'South America':'sa','West Africa':'af','Scandinavia':'sk','Eastern Europe':'ee','Belgium':'nl','Central Europe':'de','Turkey & Greece':'tr','North America':'mx','North Africa':'ab','Middle East':'ab','East Asia':'jp'};
 const TRF={pitches:['Training pitches',2,'pitch','Development speed'],dome:['Indoor dome',6,'dome','Development speed, all weather'],gym:['Gym',1.5,'bld','Development speed'],science:['Sports science lab',3,'bld','Development and recovery'],medical:['Medical centre',2.5,'bld','Fewer injuries'],recovery:['Recovery & hydro',2,'pool','Fitness recovery, fewer injuries'],analysis:['Analysis suite',2,'bld','Match-day edge and development'],lodge:['Player lodge',3,'bld','Morale and recovery']};
-const YF={ypitch:['Academy pitches',1.2,'pitch','Youth development'],academy:['Academy building',3,'bld','Intake quality'],boarding:['Boarding house',2,'bld','Attracts better prospects'],school:['Education centre',1.5,'bld','Intake quality'],ysci:['Youth sports science',2,'bld','Youth development']};
+const YF={ypitch:['Academy pitches',1.2,'pitch','Faster development, higher potential'],academy:['Academy building',3,'bld','Bigger intakes, much higher potential'],boarding:['Boarding house',2,'bld','Bigger intakes, prospects from abroad, trialists'],school:['Education centre',1.5,'bld','Higher potential'],ysci:['Youth sports science',2,'bld','Faster development, higher potential']};
 const LV=[2500,7000,14000,24000,36000],EV=[1500,4500,9000,15000,22000],CV=[0,6000,12000];
 const TIER=['Level 1','Level 2','Level 3','Level 4','Level 5'];
 /* stand designs: [name, blurb, seat multiplier, cost multiplier, build-time multiplier, atmosphere per stand, shape note] */
@@ -1218,8 +1218,22 @@ function initStad(c){let best=null;
  return{nm:c.st,N:best.l,S:best.l,W:best.e,E:best.e,cor:best.k,adj:c.cap-best.t,roof:{N:c.str>=70,S:c.str>=70,W:c.str>=72,E:c.str>=72},pitch:{q:c.str>=80?4:c.str>=73?3:c.str>=66?2:1,style:'stripes'},x:{boxes:mid,lounges:big,screens:mid,leds:true,heating:mid,standing:false,roof:false},plots:[null,big?'museum':null,mid?'megastore':null,null,null,'carpark',null,null]}}
 function mkStaff(role,ab,reg){ab=clamp(Math.round(ab),1,20);const nat=pickR(['en','en','es','it','de','fr','nl','pt','sc','sa']);const st={id:S.sid++,n:genName(nat),role,ab,age:ri(31,63),w:Math.max(1,Math.round((2+ab*ab*0.22)*(S&&S.me&&D.C[S.me]?Math.pow(clamp(myL().wm,0.08,1),0.6):1)))};if(role==='sc'||role==='cs')st.reg=reg||pickR(REG);return st}
 function refreshMkt(){S.mkt=[];for(let i=0;i<28;i++){const r=ROLES[i%ROLES.length][0];S.mkt.push(mkStaff(r,5+Math.pow(Math.random(),0.85)*15))}}
-function acadQ(){const lv=Object.values(S.yf);const a=lv.reduce((t,v)=>t+v,0)/lv.length;return a+sAb('hoy')/6+sAb('yc')/12}
-function genYouth(n){const L=myL();const q=acadQ();for(let i=0;i<n;i++){const pos=pickR(POS.concat(['CB','CM','ST','RW','LW','CAM']));const pt=Math.min(95,Math.round(55+q*4.4+Math.random()*17));const r=Math.round(clamp(43+q*2+Math.random()*10,40,pt));const p=mkP(genName(L.nat),pos,ri(15,17),r,S.me,L,0);p.pt=pt;p.y=1;p.w=Math.min(1,wageOf(45,L.wm)*2);S.pl.push(p)}idx()}
+/* academy strength: facilities (0-5 each) plus youth staff. Drives intake size, quality and the chance of a wonderkid. */
+function acadParts(){const y=S.yf,yc=staffOf('yc');const fac=(y.academy*1.4+y.ypitch*0.9+y.ysci*0.9+y.school*0.5+y.boarding*0.3)/4;
+ const hoy=sAb('hoy'),ycA=sAb('yc'),ycN=Math.min(3,yc.length);const staff=hoy/20*3+ycA/20*1.5*(ycN/3);return{fac,staff,hoy,ycA,ycN,q:fac+staff}}
+const potMean=q=>62+31*(1-Math.exp(-q/5));
+function acadQ(){return acadParts().q}
+function youthTrial(){if(S.week<4||S.week%4!==1)return;const o=acadOutlook();const ch=Math.max(0,(o.q-3)*0.02+S.yf.boarding*0.012);if(Math.random()>=ch)return;
+ const {p,star}=mkYouth({q:o.q+0.6,star:o.star*1.4,age:ri(15,18)});idx();msg(star?'Trialist wonderkid signs':'Trialist joins the academy',`${p.n}, a ${p.a}-year-old ${p.p}, impressed on trial and has signed academy forms. Potential ${p.pt}.${p.yfrom?' He joins from abroad and will live in the boarding house.':''}`)}
+function acadOutlook(){const A=acadParts(),y=S.yf;const n=4+Math.round(y.boarding*0.8+y.academy*0.6+A.hoy/7+A.ycN*0.5);const star=Math.min(0.3,0.01+A.q*0.013);
+ const pmean=Math.round(potMean(A.q));const pBest=1-Math.pow(1-star,n);return{n,star,pBest,pmean,q:A.q,A}}
+const gauss=()=>{let u=0;for(let i=0;i<4;i++)u+=Math.random();return (u-2)/0.577};
+function mkYouth(o){const L=myL(),q=o.q;const regs=S.staff.filter(x=>(x.role==='sc'||x.role==='cs')&&REGNAT[x.reg]).map(x=>x.reg);
+ const abroad=regs.length&&Math.random()<S.yf.boarding*0.07;const nat=abroad?REGNAT[pickR(regs)]:L.nat;
+ const pos=pickR(POS.concat(['CB','CM','ST','RW','LW','CAM']));let pt=Math.round(potMean(q)+gauss()*6+(o.gold?4:0));let star=false;
+ if(Math.random()<o.star){pt=Math.max(pt+ri(6,10),88+ri(0,6));star=true}pt=clamp(pt,46,97);const a=o.age||ri(15,17);
+ const r=Math.round(clamp(40+q*1.4+Math.random()*8+(a-15)*2+(star?3:0),38,pt-4));const p=mkP(genName(nat),pos,a,r,S.me,L,0);p.pt=pt;p.y=1;p.sk=1;p.w=Math.min(1,wageOf(45,L.wm)*2);if(abroad)p.yfrom=nat;S.pl.push(p);return{p,star}}
+function genYouth(n,gold){const o=acadOutlook();const out=[];for(let i=0;i<(n||o.n);i++)out.push(mkYouth({q:o.q,star:o.star,gold}));idx();return out}
 
 function rr(ids){const a=ids.slice();if(a.length%2)a.push(null);const m=a.length,out=[];for(let r=0;r<m-1;r++){const rd=[];for(let i=0;i<m/2;i++){const h=a[i],w=a[m-1-i];if(h&&w)rd.push(r%2?[w,h]:[h,w])}out.push(rd);a.splice(1,0,a.pop())}return out}
 function mkFix(){for(const L of LG){const ids=S.clubs.filter(c=>c.lg===L.id).map(c=>c.id).sort(()=>Math.random()-0.5);const base=rr(ids);let full=[];for(let k=0;k<L.cyc;k++)full=full.concat(base.map(rd=>rd.map(([h,a])=>k%2?[a,h]:[h,a])));S.fx[L.id]=full;const wm=new Array(WEEKS+1).fill(-1);full.forEach((_,r)=>{wm[1+Math.floor(r*WEEKS/full.length)]=r});S.wm[L.id]=wm;S.tab[L.id]={};for(const id of ids)S.tab[L.id][id]=[0,0,0,0,0,0,0]}}
@@ -1284,7 +1298,8 @@ function startProj(o){const c=me();if(c.bal<o.cost)return false;c.bal-=o.cost;S.
 function applyProj(p){const s=S.st;if(p.k==='stand'){s[p.key]=p.to;if(p.d){s.sd=s.sd||{};s.sd[p.key]=p.d}}else if(p.k==='roof')s.roof[p.key]=true;else if(p.k==='cor')s.cor=p.to;else if(p.k==='x')s.x[p.key]=true;else if(p.k==='plot')s.plots[p.key]=p.to;else if(p.k==='pitch')s.pitch.q=p.to;else if(p.k==='tr')S.tr[p.key]=p.to;else if(p.k==='yf')S.yf[p.key]=p.to}
 function projects(){for(const p of S.proj)p.left--;const done=S.proj.filter(p=>p.left<=0);S.proj=S.proj.filter(p=>p.left>0);for(const p of done){applyProj(p);msg('Finished: '+p.n,p.n+' is complete and open for use.')}}
 function training(){const t=trLv();const gb=1+t.grow+sAb('ftc')/20*0.8;const gk=1+sAb('gkc')/20;for(const p of myPl()){if(p.inj>0)continue;if(p.r<p.pt&&p.a<=31){const am=p.a<=21?1.7:p.a<=24?1.25:p.a<=28?0.8:0.4;if(Math.random()<0.035*gb*am*(p.p==='GK'?gk:1))p.r++}}
- const yg=1+(S.yf.ypitch+S.yf.ysci)*0.12+sAb('yc')/20;for(const p of myYouth())if(p.r<p.pt&&Math.random()<0.06*yg)p.r++;
+ const A=acadParts();const yg=1+(S.yf.ypitch+S.yf.ysci)*0.14+A.ycA/20*(0.4+A.ycN*0.2)+A.hoy/40;for(const p of myYouth())if(p.r<p.pt&&Math.random()<0.06*yg)p.r++;
+ youthTrial();
  for(const p of D.by[S.me]){p.f=Math.min(100,p.f+14+sAb('fit')*0.5+t.rec);if(p.inj>0){p.inj--;if(!p.inj)msg('Back in training',p.n+' has recovered from injury.')}}}
 function scouting(){for(const s of S.staff){if(!(s.role==='sc'||s.role==='cs')||!REGNAT[s.reg])continue;if(Math.random()<0.07*s.ab/10){const pt=Math.min(94,Math.round(66+s.ab*0.95+Math.random()*10));const a=ri(16,19);const r=Math.round(clamp(54+Math.random()*12+(a-16)*2,50,pt-4));const p=mkP(genName(REGNAT[s.reg]),pickR(POS.slice(1)),a,r,null,{wm:0.6},0);p.pt=pt;p.from=s.reg;p.fee=+(val(p)*0.7).toFixed(2);S.disc.unshift(p);S.disc=S.disc.slice(0,8);msg('Scout discovery: '+p.n,`${s.n} has found a ${a}-year-old ${p.p} in ${s.reg}. Rated ${r} now, potential up to ${pt}. Fee around ${fm(p.fee)}.`)}}}
 function offers(){if(!winOpen())return;const buyers=S.clubs.filter(c=>c.id!==S.me);for(const pid of S.listed){const p=D.P[pid];if(!p||p.c!==S.me)continue;if(Math.random()<0.55){const fee=+(val(p)*rnd(0.8,1.12)).toFixed(2);const by=buyers.filter(c=>c.bal>=fee&&c.str>=p.r-8);if(!by.length)continue;const b=pickR(by);msg('Offer for '+p.n,`${b.n} bid ${fm(fee)} for ${p.n}.`,{k:'offer',pid,club:b.id,fee})}}
@@ -1307,7 +1322,8 @@ function seasonEnd(){const L=me().lg;const t=table(L);const pos=t.findIndex(r=>r
   if((p.a>=36&&Math.random()<0.5)||p.a>=39){gone.push(p.id);if(mine)msg('Retirement',p.n+' has retired at '+p.a+'.')}}
  S.pl=S.pl.filter(p=>!gone.includes(p.id));idx();faSeason();idx();
  for(const c2 of S.clubs){if(c2.id===S.me)continue;const sq=D.by[c2.id];const Lx=LGm[c2.lg];const SQx=Lx.w?SQW:SQ;for(const pos of POS){const n=sq.filter(p=>p.p===pos).length;for(let k=n;k<SQx[pos];k++)S.pl.push(genP(c2.id,Lx,pos,c2.str-6,ri(18,23)))}}
- idx();genYouth(5+Math.round(Object.values(S.yf).reduce((t,v)=>t+v,0)/5));msg('Youth intake day',`A new batch of academy players has arrived. Academy grade: ${acadGrade()}.`);
+ idx();{const o=acadOutlook();const gold=Math.random()<0.03+o.q*0.008;const got=genYouth(o.n,gold);const best=got.map(x=>x.p).sort((a,b)=>b.pt-a.pt);const stars=got.filter(x=>x.star).map(x=>x.p);
+  msg(gold?'Golden generation!':'Youth intake day',`${got.length} new academy players have arrived (${acadGrade()}, academy rating ${o.q.toFixed(1)}/10).${gold?' Your Head of Youth says this is the best crop the club has seen in years.':''} Highest potential: ${best.slice(0,3).map(p=>`${p.n} (${p.p}, ${p.pt})`).join(', ')}.${stars.length?` Wonderkid${stars.length>1?'s':''}: ${stars.map(p=>p.n).join(', ')}.`:''}`)}
  S.week=0;S.season++;S.played={};S.res=[];S.fin.sea={};S.listed=[];mkFix();S.mor=clamp(S.mor,55,80)}
 const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
 function acadGrade(){const a=Object.values(S.yf).reduce((t,v)=>t+v,0)/5;return a>=4?'Category One':a>=3?'Category Two':a>=2?'Category Three':'Category Four'}
@@ -1471,7 +1487,11 @@ function stars(ab){const n=ab/4;let s='<span class="stars5" aria-label="'+n.toFi
 function vYouth(){const y=myYouth().sort((a,b)=>b.pt-a.pt);
  return`<div class="head"><h1>Youth academy</h1><p class="mute">${acadGrade()} · next intake at the end of the season · ${y.length} prospects</p></div>
  <div class="g2 st"><section class="pan pic">${view3('yf')}</section>
- <section class="pan"><h2>Academy staff</h2>${['hoy','yc'].map(r=>staffOf(r).map(s=>`<div class="srow"><span class="mute small">${ROLEm[r][1]}</span><b>${esc(s.n)}</b>${stars(s.ab)}</div>`).join('')).join('')||'<p class="warn">No academy staff.</p>'}<p class="mute small">Intake quality comes from academy facilities, the Head of Youth Development and youth coaches. Better facilities mean more players and higher ceilings.</p></section></div>
+ <section class="pan"><h2>Academy outlook</h2>${(()=>{const o=acadOutlook(),A=o.A;const bar=(l,v,m,t)=>`<div class="frow2"><span>${l}</span><div class="fb"><i style="width:${Math.round(Math.min(1,v/m)*100)}%"></i></div><b>${t}</b></div>`;
+  return `<div class="kpis"><div><span>Academy rating</span><b>${o.q.toFixed(1)}/10</b></div><div><span>Next intake</span><b>~${o.n} players</b></div><div><span>Typical potential</span><b>${o.pmean}</b></div><div><span>Wonderkid chance</span><b>${Math.round(o.pBest*100)}%</b></div></div>
+  <h3>What drives it</h3>${bar('Facilities',A.fac,5,A.fac.toFixed(1)+'/5')}${bar('Head of Youth',A.hoy,20,A.hoy?A.hoy.toFixed(0)+'/20':'None')}${bar('Youth coaches',A.ycA*A.ycN/3,20,A.ycN?A.ycN+' · '+A.ycA.toFixed(0)+'/20':'None')}
+  <p class="mute small">The academy building, pitches and youth sports science raise potential. The boarding house and academy building bring in more players, plus prospects from your scouted regions. A strong Head of Youth adds players and wonderkids; youth coaches speed up development. Good academies also sign trialists during the season.</p>`})()}
+ <h3>Academy staff</h3>${['hoy','yc'].map(r=>staffOf(r).map(s=>`<div class="srow"><span class="mute small">${ROLEm[r][1]}</span><b>${esc(s.n)}</b>${stars(s.ab)}</div>`).join('')).join('')||'<p class="warn">No academy staff. Hire a Head of Youth Development and youth coaches on the Staff page.</p>'}</section></div>
  <section class="pan">${facCards(YF,S.yf,'yf')}</section>
  <section class="pan"><h2>Academy players</h2><div class="scroll"><table class="tbl stack"><thead><tr><th>Pos</th><th>Name</th><th class="n">Age</th><th class="n">OVR</th><th class="n">POT</th><th></th></tr></thead><tbody>${y.map(p=>`<tr><td data-l="Pos">${posTag(p.p)}</td><td data-l="Name"><button class="lnk" data-act="pl" data-v="${p.id}">${esc(p.n)}</button></td><td class="n" data-l="Age">${p.a}</td><td class="n" data-l="OVR">${ovr(p.r)}</td><td class="n" data-l="POT"><b>${p.pt}</b></td><td data-l=""><button class="btn sm" data-act="promote" data-v="${p.id}">Promote</button> <button class="btn ghost sm" data-act="release" data-v="${p.id}">Release</button></td></tr>`).join('')}</tbody></table></div></section>`}
 function vStaff(){const r=UI.role;const mk=S.mkt.filter(s=>!r||s.role===r).sort((a,b)=>b.ab-a.ab);
@@ -2026,7 +2046,12 @@ function coach(x,z,col){box(x-6,0.4,z-1.3,x+6,3.6,z+1.3,col,null,'#e8eaed');emit
 function hedgeRow(x0,z0,x1,z1){const alongX=x1-x0>z1-z0;box(alongX?x0:x0-0.8,0,alongX?z0-0.8:z0,alongX?x1:x0+0.8,1.6,alongX?z0+0.8:z1,'#3c6b34',null,'#4a7d3c')}
 function lamp(x,z,h,id){box(x-0.2,0,z-0.2,x+0.2,h,z+0.2,'#5b6470',id);emit(1,()=>box(x-0.8,h,z-0.5,x+0.8,h+0.4,z+0.5,'#fff3c4',id));glow(x,h,z,6)}
 function hedge(x0,z0,x1,z1,id){box(x0,0,z0,x1,1.3,z1,'#2e6b34',id,'#3a7f40')}
-function crane(x,z,h,dir,id){box(x-0.7,0,z-0.7,x+0.7,h,z+0.7,'#f2b705',id);const dx=Math.cos(dir),dz=Math.sin(dir);const L=h*0.7;box(Math.min(x,x+dx*L)-0.5,h,Math.min(z,z+dz*L)-0.5,Math.max(x,x+dx*L)+0.5,h+1.1,Math.max(z,z+dz*L)+0.5,'#f2b705',id);box(x-dx*8-1.4,h-2,z-dz*8-1.4,x-dx*8+1.4,h+1,z-dz*8+1.4,'#555',id);emit(1,()=>box(x-0.4,h+1.1,z-0.4,x+0.4,h+1.6,z+0.4,'#ff3b30',id))}
+/* tower crane: lattice mast, slewing jib and counter-jib as rotated beams, counterweight, cab and hook */
+function beam(ax,az,bx,bz,y0,y1,w,col,id){const dx=bx-ax,dz=bz-az,l=Math.hypot(dx,dz)||1,px=-dz/l*w/2,pz=dx/l*w/2;hexa([[ax+px,y0,az+pz],[bx+px,y0,bz+pz],[bx-px,y0,bz-pz],[ax-px,y0,az-pz],[ax+px,y1,az+pz],[bx+px,y1,bz+pz],[bx-px,y1,bz-pz],[ax-px,y1,az-pz]],col,id)}
+function crane(x,z,h,dir,id){box(x-0.8,0,z-0.8,x+0.8,0.6,z+0.8,'#8a9096',id);for(const [a,b] of[[-0.6,-0.6],[0.4,-0.6],[-0.6,0.4],[0.4,0.4]])box(x+a,0.6,z+b,x+a+0.2,h,z+b+0.2,'#f2b705',id);for(let y=2;y<h;y+=2.4)box(x-0.62,y,z-0.62,x+0.62,y+0.18,z+0.62,'#e0a800',id);
+ const dx=Math.cos(dir),dz=Math.sin(dir),L=h*0.75;beam(x,z,x+dx*L,z+dz*L,h,h+0.9,0.9,'#f2b705',id);beam(x,z,x-dx*9,z-dz*9,h,h+0.8,1,'#f2b705',id);
+ box(x-dx*8-1.2,h-1.8,z-dz*8-1.2,x-dx*8+1.2,h+0.2,z-dz*8+1.2,'#555b63',id);box(x-0.5,h+0.9,z-0.5,x+0.5,h+3.4,z+0.5,'#f2b705',id);box(x+dx*1.2-0.7,h-1.6,z+dz*1.2-0.7,x+dx*1.2+0.7,h,z+dz*1.2+0.7,'#e9edf0',id);
+ const hx=x+dx*L*0.6,hz=z+dz*L*0.6;box(hx-0.05,h*0.45,hz-0.05,hx+0.05,h,hz+0.05,'#333',id);box(hx-0.5,h*0.45-0.8,hz-0.5,hx+0.5,h*0.45,hz+0.5,'#d68a1f',id);emit(1,()=>box(x-0.3,h+3.4,z-0.3,x+0.3,h+3.8,z+0.3,'#ff3b30',id))}
 function scaffold(x0,z0,x1,z1,h,id){box(x0,0,z0,x1,h*0.45,z1,'#c9c2b0',id,'#9a9385');for(let x=x0;x<=x1;x+=(x1-x0)/4)box(x-0.2,h*0.45,z0-0.2,x+0.2,h*0.75,z0+0.2,'#ff9f1c',id);box(x0,h*0.45,z0,x1,h*0.5,z1,'#ff9f1c',id);crane((x0+x1)/2,(z0+z1)/2,h+12,0.7,id)}
 function label(x,y,z,t,id){SC.lb.push({p:[x,y,z],t,id})}
 function car(x,z,rot,col,id){const w=rot?2.3:1.0,d=rot?1.0:2.3;box(x-w,0.3,z-d,x+w,1.15,z+d,col,id);box(rot?x-w*0.55:x-w*0.92,1.15,rot?z-d*0.92:z-d*0.55,rot?x+w*0.45:x+w*0.92,1.75,rot?z+d*0.92:z+d*0.45,'#2a3a50',id,col)}
@@ -2080,7 +2105,16 @@ if(ds==='premium')emit(2,()=>q([[-L/2+0.3,OF,4.2],[L/2-0.3,OF,4.2],[L/2-0.3,OF,H
   for(let i=0;i<16;i++){const a=ac[i],b=ac[i+1];hexa([M(a[0],a[2]-0.8,a[1]-0.9),M(b[0],b[2]-0.8,b[1]-0.9),M(b[0],b[2]+0.8,b[1]-0.9),M(a[0],a[2]+0.8,a[1]-0.9),M(a[0],a[2]-0.8,a[1]+0.9),M(b[0],b[2]-0.8,b[1]+0.9),M(b[0],b[2]+0.8,b[1]+0.9),M(a[0],a[2]+0.8,a[1]+0.9)],'#f1f4f7',id,'#ffffff')}
   if(roof)for(let i=2;i<15;i+=2){const a=ac[i];const p1=M(a[0],a[2],a[1]-1),p2=M(a[0],D*0.75,H+7.2);F([p1,[p1[0]+0.15,p1[1],p1[2]+0.15],[p2[0]+0.15,p2[1],p2[2]+0.15],p2],'#9aa4ae',M(a[0],D*0.6,H),id,3)}
   if(leds)emit(1,()=>{const a=ac[8];box(M(a[0],a[2],0)[0]-0.6,a[1]+0.9,M(a[0],a[2],0)[2]-0.6,M(a[0],a[2],0)[0]+0.6,a[1]+1.6,M(a[0],a[2],0)[2]+0.6,'#ff3b30',id)})}
- if(bz){const p=M(0,D+11,0);crane(p[0],p[2],H+24,side==='N'?1.57:side==='S'?-1.57:side==='W'?0:3.14,id);hx(-L/2,L/2,D+1.9,D+3.2,0,H+3.4,H+3.4,'#ff9f1c')}
+ if(bz){/* construction: the new frame rises behind the stand as the weeks pass; scaffold wrap, hoarding, cranes, cabins and crews */
+  const pr=projProg(bz),dir=side==='N'?1.57:side==='S'?-1.57:side==='W'?0:3.14;const tl=bz.k==='stand'?bz.to:lv;const tH=(3+tl*8)+(bz.k==='roof'?7:0),fh=Math.max(H+3.4,H+3.4+(tH-H)*pr);
+  for(let l=-L/2+1;l<L/2;l+=6.5)hx(l,l+0.6,D+2.1,D+2.8,0,fh,fh,STEEL);hx(-L/2,L/2,D+2.1,D+2.8,fh-0.7,fh,fh,STEEL);
+  if(tH>H+2)for(let l=-L/2+1;l<L/2;l+=6.5)hx(l,l+0.45,D*0.4,D+2.8,fh-1,fh-0.55,fh-0.55,'#8b95a1');
+  hx(-L/2-0.6,L/2+0.6,D+3.2,D+4.2,0,Math.min(fh,H+4),Math.min(fh,H+4),'#f1ede2',null,0.5);for(let y=2;y<Math.min(fh,H+4);y+=2.4)hx(-L/2-0.7,L/2+0.7,D+4.2,D+4.35,y,y+0.18,y+0.18,'#d68a1f');
+  for(let l=-L/2-6,k=0;l<L/2+6;l+=6,k++)hx(l,l+6,D+13,D+13.2,0,2.4,2.4,k%2?'#f4f5f6':c1);
+  for(const l of[-L/4,L/4]){const p=M(l,D+9,0);crane(p[0],p[2],Math.max(fh,H)+18,dir+(l<0?0.35:-0.35),id)}
+  {const p=M(L/2-8,D+7,0);box(p[0]-3,0,p[2]-1.3,p[0]+3,2.7,p[2]+1.3,'#e9e4d8',id);box(p[0]-3,2.7,p[2]-1.3,p[0]+3,5.4,p[2]+1.3,'#d8d2c2',id)}
+  for(let i=0;i<6;i++){const p=M(-L/2+L*(0.1+0.15*i),D+6+(i%2)*2,0);hivis(p[0],p[2],id,i)}
+  label(...M(0,D+10,fh+6),Math.round(pr*100)+'% built',id)}
  const lp=M(0,D/2,H+12);label(lp[0],lp[1],lp[2],STN[side],id);return{D,H,Dx:D+bow+(H>6?5.5:2)}}
 function cornerBowl(sx,sz,lv,gap,seat,id,busyC,Dn,Dw){const ox=sx*(52.5+gap),oz=sz*(34+gap);const R=Math.min(Dn,Dw),H=4+lv*8;const n=6;
  for(let i=0;i<n;i++){const a0=i/n*1.5708,a1=(i+1)/n*1.5708;const P=(a,r,y)=>[ox+sx*Math.cos(a)*r,y,oz+sz*Math.sin(a)*r];
@@ -2120,7 +2154,7 @@ function stadScene(){const s=S.st,c=me();SC={f:[],fl:[],lb:[],gl:[],em:0,lit:0};
  return{ext:[240,185]}}
 function plot3(i,cx,cz,w,d,c){const id='plot:'+i;const b=S.st.plots[i];const pr=busy('plot',i);const x0=cx-w/2,x1=cx+w/2,z0=cz-d/2,z1=cz+d/2;
  FL([[x0,0,z0],[x1,0,z0],[x1,0,z1],[x0,0,z1]],b||pr?'#6aaa66':'#62a75e',id,!(b||pr));
- if(pr){scaffold(cx-w*0.3,cz-d*0.3,cx+w*0.3,cz+d*0.3,18,id);label(cx,30,cz,'Building: '+PLOTB[pr.to][0],id);return}
+ if(pr){const acc=['#f2f2f2','#ffffff'].includes(c.c1)?c.c2:c.c1;site(x0+4,z0+4,x1-4,z1-4,projProg(pr),18,id,acc);label(cx,32,cz,'Building: '+PLOTB[pr.to][0]+' · '+Math.round(projProg(pr)*100)+'%',id);return}
  if(!b){label(cx,2,cz,'+ Build',id);return}
  let top=12;const acc=['#f2f2f2','#ffffff'].includes(c.c1)?c.c2:c.c1;
  switch(b){
@@ -2138,6 +2172,134 @@ function plot3(i,cx,cz,w,d,c){const id='plot:'+i;const b=S.st.plots[i];const pr=
  case'arena':cyl(cx,cz,Math.min(w,d)/2-6,0,12,'#e9eef2',id,22,'#d7dde2');emit(2,()=>cyl(cx,cz,Math.min(w,d)/2-5.9,9,10.5,acc,id,22));dome(cx,cz,Math.min(w,d)/2-8,Math.min(w,d)/2-8,8,12,'#f4f6f8',id,1);top=24;break}
  label(cx,top+4,cz,PLOTB[b][0],id)}
 
+/* ---------- facility architecture: each building type has its own design that grows with its level ---------- */
+const GLS='#9fd2f5',GLD='#2b4a6b',STEEL='#7d8794',HIVIS=['#ff8a1f','#ffd23f'];
+const projProg=p=>p?clamp(1-p.left/Math.max(1,p.wk),0.06,1):1;
+/* glazed curtain wall on a face at constant z (front, facing +z) with mullions and a transom */
+function glassZ(x0,x1,z,y0,y1,id,C,step){emit(2,()=>F([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],GLS,C,id,2,0.92));
+ for(let x=x0;x<=x1+0.01;x+=step||2.4)F([[x,y0,z+0.06],[x+0.16,y0,z+0.06],[x+0.16,y1,z+0.06],[x,y1,z+0.06]],'#e6eaee',C,id,3);
+ for(let y=y0+4;y<y1-0.5;y+=4)F([[x0,y,z+0.06],[x1,y,z+0.06],[x1,y+0.18,z+0.06],[x0,y+0.18,z+0.06]],'#e6eaee',C,id,3)}
+/* same on a face at constant x */
+function glassX(x,z0,z1,y0,y1,id,C,step){emit(2,()=>F([[x,y0,z0],[x,y0,z1],[x,y1,z1],[x,y1,z0]],GLS,C,id,2,0.92));
+ for(let z=z0;z<=z1+0.01;z+=step||2.4)F([[x+0.06,y0,z],[x+0.06,y0,z+0.16],[x+0.06,y1,z+0.16],[x+0.06,y1,z]],'#e6eaee',C,id,3)}
+/* punched windows on the four faces of a block, one row per storey */
+function punched(x0,z0,x1,z1,h,fh,id,C,win,sp){win=win||'#3b4e63';sp=sp||3;emit(2,()=>{for(let y=1.1;y+1.6<h;y+=fh){
+ for(let x=x0+1.4;x+1.4<x1;x+=sp){F([[x,y,z1+0.08],[x+1.4,y,z1+0.08],[x+1.4,y+1.6,z1+0.08],[x,y+1.6,z1+0.08]],win,C,id,2);F([[x,y,z0-0.08],[x+1.4,y,z0-0.08],[x+1.4,y+1.6,z0-0.08],[x,y+1.6,z0-0.08]],win,C,id,2)}
+ for(let z=z0+1.4;z+1.4<z1;z+=sp){F([[x1+0.08,y,z],[x1+0.08,y,z+1.4],[x1+0.08,y+1.6,z+1.4],[x1+0.08,y+1.6,z]],win,C,id,2);F([[x0-0.08,y,z],[x0-0.08,y,z+1.4],[x0-0.08,y+1.6,z+1.4],[x0-0.08,y+1.6,z]],win,C,id,2)}}})}
+/* pitched-roof block (brick houses, lodges): ridge along the longer side, gable ends, chimneys optional */
+function gable(x0,z0,x1,z1,h,rh,wall,rf,id,chim,fh){const C=[(x0+x1)/2,h/2,(z0+z1)/2];box(x0,0,z0,x1,h,z1,wall,id,wall);const ax=(x1-x0)>=(z1-z0);const o=0.5;
+ if(ax){const zm=(z0+z1)/2;F([[x0-o,h,z0-o],[x1+o,h,z0-o],[x1+o,h+rh,zm],[x0-o,h+rh,zm]],rf,C,id);F([[x0-o,h,z1+o],[x1+o,h,z1+o],[x1+o,h+rh,zm],[x0-o,h+rh,zm]],rf,C,id);F([[x0,h,z0],[x0,h,z1],[x0,h+rh,zm]],wall,C,id);F([[x1,h,z0],[x1,h,z1],[x1,h+rh,zm]],wall,C,id);
+  if(chim)for(const x of[x0+(x1-x0)*0.22,x0+(x1-x0)*0.78])box(x-0.6,h+rh*0.5,zm-0.6,x+0.6,h+rh+1.2,zm+0.6,shadeHex(wall,0.9),id)}
+ else{const xm=(x0+x1)/2;F([[x0-o,h,z0-o],[x0-o,h,z1+o],[xm,h+rh,z1+o],[xm,h+rh,z0-o]],rf,C,id);F([[x1+o,h,z0-o],[x1+o,h,z1+o],[xm,h+rh,z1+o],[xm,h+rh,z0-o]],rf,C,id);F([[x0,h,z0],[x1,h,z0],[xm,h+rh,z0]],wall,C,id);F([[x0,h,z1],[x1,h,z1],[xm,h+rh,z1]],wall,C,id)}
+ punched(x0,z0,x1,z1,h,fh||3.1,id,C,'#3b4e63',3.2)}
+/* sawtooth north-light roof along x */
+function sawtooth(x0,z0,x1,z1,y,id,col){const n=Math.max(2,Math.round((z1-z0)/6));const dz=(z1-z0)/n;const C=[(x0+x1)/2,y,(z0+z1)/2];
+ for(let i=0;i<n;i++){const a=z0+i*dz,b=a+dz;F([[x0,y,a],[x1,y,a],[x1,y+2.4,b],[x0,y+2.4,b]],col,C,id);emit(2,()=>F([[x0,y,b],[x1,y,b],[x1,y+2.4,b],[x0,y+2.4,b]],GLS,C,id,1,0.9));F([[x0,y,a],[x0,y,b],[x0,y+2.4,b]],col,C,id);F([[x1,y,a],[x1,y,b],[x1,y+2.4,b]],col,C,id)}}
+/* barrel-vault roof along x; glass or membrane */
+function vault(x0,z0,x1,z1,y0,rise,col,id,al,ribs){const n=10,cz=(z0+z1)/2,R=(z1-z0)/2;const P=t=>[cz-R*Math.cos(t),y0+rise*Math.sin(t)];const C=[(x0+x1)/2,y0,cz];
+ for(let i=0;i<n;i++){const a=P(Math.PI*i/n),b=P(Math.PI*(i+1)/n);F([[x0,a[1],a[0]],[x1,a[1],a[0]],[x1,b[1],b[0]],[x0,b[1],b[0]]],col,C,id,0,al)}
+ for(const x of[x0,x1])F(Array.from({length:n+1},(_,i)=>{const p=P(Math.PI*i/n);return[x,p[1],p[0]]}),col,C,id,0,al);
+ if(ribs)for(let x=x0;x<=x1+0.01;x+=ribs)for(let i=0;i<n;i++){const a=P(Math.PI*i/n),b=P(Math.PI*(i+1)/n);F([[x,a[1]+0.08,a[0]],[x+0.3,a[1]+0.08,a[0]],[x+0.3,b[1]+0.08,b[0]],[x,b[1]+0.08,b[0]]],'#c3cad2',C,id,2)}}
+function roofKit(x0,z0,x1,z1,y,id,solar){const w=x1-x0,d=z1-z0;box(x0+w*0.08,y,z0+d*0.15,x0+w*0.08+Math.min(7,w*0.2),y+1.8,z0+d*0.15+Math.min(4,d*0.3),'#9aa3ab',id);cyl(x0+w*0.08+2,z1-d*0.22,1.1,y,y+1.2,'#b7bec6',id,8);
+ if(solar)for(let zz=z0+d*0.2;zz<z1-d*0.15-2;zz+=3.2)F([[x0+w*0.4,y+0.15,zz],[x1-w*0.06,y+0.15,zz],[x1-w*0.06,y+0.9,zz+2.2],[x0+w*0.4,y+0.9,zz+2.2]],'#2a4a8c',[x0+w*0.6,y-3,zz],id,1);
+ box(x0,y,z0,x1,y+0.6,z0+0.4,'#c9ced3',id);box(x0,y,z1-0.4,x1,y+0.6,z1,'#c9ced3',id);box(x0,y,z0,x0+0.4,y+0.6,z1,'#c9ced3',id);box(x1-0.4,y,z0,x1,y+0.6,z1,'#c9ced3',id)}
+function canopy(x0,x1,z,d,y,id,col){box(x0,y,z,x1,y+0.45,z+d,col||'#e9edf0',id);for(const x of[x0+0.4,x1-0.8])box(x,0,z+d-0.6,x+0.4,y,z+d-0.2,'#9aa3ab',id)}
+function flag(x,z,h,c1,c2,id){box(x-0.1,0,z-0.1,x+0.1,h,z+0.1,'#d9dde2',id);box(x+0.1,h-2.2,z-0.05,x+2.6,h-1.1,z+0.05,c1,id);box(x+0.1,h-1.1,z-0.05,x+2.6,h-0.4,z+0.05,c2,id)}
+function bench(x,z,id){box(x-1,0.4,z-0.25,x+1,0.55,z+0.25,'#8a6a4c',id)}
+function planter(x0,z0,x1,z1,y,id){box(x0,y,z0,x1,y+0.6,z1,'#8f98a2',id,'#4f8a3c')}
+function hivis(x,z,id,k){person(x,z,HIVIS[k%2],id)}
+function ambulance(x,z,id){box(x-1.2,0.35,z-2.8,x+1.2,2.6,z+2.8,'#f4f5f2',id);box(x-1.22,1.2,z-2.8,x+1.22,1.6,z+2.8,'#2a7d3c',id);box(x-1.22,0.8,z-2.8,x+1.22,1.2,z+2.8,'#ffd23f',id);emit(1,()=>box(x-0.6,2.6,z-2,x+0.6,2.9,z-1.6,'#3b82f6',id))}
+function court(x0,z0,x1,z1,id,col){rectF(x0,z0,x1,z1,col||'#2f6fb0',id);const L=(a,b,c,d)=>rectF(a,b,c,d,'#ffffff',id,0.02);L(x0+0.6,z0+0.6,x1-0.6,z0+0.8);L(x0+0.6,z1-0.8,x1-0.6,z1-0.6);L(x0+0.6,z0+0.6,x0+0.8,z1-0.6);L(x1-0.8,z0+0.6,x1-0.6,z1-0.6);L((x0+x1)/2-0.1,z0+0.6,(x0+x1)/2+0.1,z1-0.6);
+ for(const x of[x0,x1])for(const z of[z0,z1])box(x-0.1,0,z-0.1,x+0.1,3,z+0.1,'#7d8794',id);for(const [a,b,c,d] of[[x0,z0,x1,z0+0.1],[x0,z1-0.1,x1,z1],[x0,z0,x0+0.1,z1],[x1-0.1,z0,x1,z1]])box(a,0,b,c,3,d,'#5b6470',id,'#5b6470',0.25)}
+function track(x0,z0,x1,z1,lanes,id){rectF(x0,z0,x1,z1,'#c4553b',id);const w=(z1-z0)/lanes;for(let i=1;i<lanes;i++)rectF(x0+0.5,z0+i*w-0.06,x1-0.5,z0+i*w+0.06,'#ffffff',id,0.02);rectF(x1-1.2,z0+0.3,x1-1,z1-0.3,'#ffffff',id,0.02)}
+function carRow(x0,x1,z,id,seed){rectF(x0,z-3.2,x1,z+3.2,'#454a52',id);for(let x=x0+1.5;x<x1-3;x+=3){rectF(x,z-3,x+0.15,z+3,'#d8d8d8',id,0.02);if(h3(seed+x)<0.6)car(x+1.5,z,0,CARC[Math.floor(h3(seed*3+x)*CARC.length)],id)}}
+/* front approach shared by every building: path, hedges, trees, lamps */
+function approach(cx,zf,z1,bw,id){rectF(cx-1.8,zf,cx+1.8,z1-0.4,'#d6d1c6',id);for(const s of[-1,1]){lamp(cx+s*3.4,(zf+z1)/2,4.5,id);tree(cx+s*(bw/2+2.5),zf+2.4,0.75,id)}
+ for(let x=cx-bw/2;x<cx+bw/2-1;x+=2.6)if(Math.abs(x+1-cx)>5)hedge(x,zf+0.6,x+1.9,zf+1.5,id)}
+
+/* construction site: hoarding in club colours, steel frame rising with progress, tower crane, cabins, plant and workers */
+function site(x0,z0,x1,z1,prog,h,id,acc,frame){const W=x1-x0,D=z1-z0,cx=(x0+x1)/2;rectF(x0+1,z0+1,x1-1,z1-1,'#a8987a',id);
+ for(let x=x0+2;x<x1-2;x+=3)rectF(x,z0+2,x+0.2,z1-2,'#9a8b6f',id,0.01);
+ const hz=(a,b,c,d,k)=>box(a,0,b,c,2.4,d,k%2?'#f4f5f6':acc,id);let k=0;for(let x=x0;x<x1-0.1;x+=6)hz(x,z0,Math.min(x1,x+6),z0+0.15,k++);for(let x=x0;x<x1-0.1;x+=6){if(Math.abs(x+3-cx)<4){k++;continue}hz(x,z1-0.15,Math.min(x1,x+6),z1,k++)}
+ for(let z=z0;z<z1-0.1;z+=6){hz(x0,z,x0+0.15,Math.min(z1,z+6),k++);hz(x1-0.15,z,x1,Math.min(z1,z+6),k++)}
+ if(frame!==false){const fx0=x0+W*0.2,fx1=x1-W*0.2,fz0=z0+D*0.22,fz1=z1-D*0.3;const top=Math.max(2.5,h*prog);const fl=4;
+  box(fx0-0.6,0,fz0-0.6,fx1+0.6,0.6,fz1+0.6,'#bdb8ad',id);
+  for(let x=fx0;x<=fx1+0.01;x+=Math.max(4,(fx1-fx0)/5))for(let z=fz0;z<=fz1+0.01;z+=Math.max(4,(fz1-fz0)/3))box(x-0.22,0.6,z-0.22,x+0.22,top,z+0.22,STEEL,id);
+  for(let y=fl;y<top-0.3;y+=fl)box(fx0-0.3,y,fz0-0.3,fx1+0.3,y+0.35,fz1+0.3,'#b9b4aa',id);
+  box(fx0-0.3,top-0.3,fz0-0.3,fx1+0.3,top,fz0,STEEL,id);box(fx0-0.3,top-0.3,fz1,fx1+0.3,top,fz1+0.3,STEEL,id);
+  if(prog>0.55)box(fx0,0.6,fz0,fx1,Math.min(top,h*(prog-0.45)*1.8),fz1,'#d7dbdf',id,'#c9ced3',0.85);
+  crane(fx1+3,fz0-1,Math.max(h,top)+12,2.4,id)}
+ const sx=x0+3,sz=z1-9;for(let i=0;i<2;i++){box(sx+i*7,0,sz,sx+i*7+6,2.7,sz+2.6,'#e9e4d8',id);emit(2,()=>F([[sx+i*7+0.6,1.2,sz+2.62],[sx+i*7+5.4,1.2,sz+2.62],[sx+i*7+5.4,2.1,sz+2.62],[sx+i*7+0.6,2.1,sz+2.62]],'#3b5e85',[sx+i*7+3,1.3,sz+1.3],id,2))}
+ box(sx+2,2.7,sz,sx+8,5.4,sz+2.6,'#d8d2c2',id);
+ box(x1-9,0,z1-7,x1-4,1.6,z1-4.4,'#ffd23f',id);/* skip */for(let i=0;i<3;i++)box(x1-12+i*2.2,0,z0+3,x1-10.4+i*2.2,0.9+i*0.3,z0+5,'#c08a4a',id);
+ {const dx=x0+W*0.62,dz=z1-5;box(dx-1.4,0.4,dz-1,dx+1.4,2.2,dz+1,'#f2b705',id);box(dx-0.8,2.2,dz-0.8,dx+0.6,3.4,dz+0.8,'#f2b705',id,'#2a3a50');box(dx+1.4,1.6,dz-0.25,dx+4.2,2.1,dz+0.25,'#e0a800',id);box(dx+3.8,0.2,dz-0.6,dx+4.6,1.8,dz+0.6,'#555',id)}
+ for(let i=0;i<6;i++)hivis(x0+W*(0.25+0.5*h3(i*3.7+x0)),z0+D*(0.3+0.5*h3(i*5.1+z0)),id,i)}
+/* refurbishment: the existing building wrapped in scaffold mesh, plus hoarding and a crane */
+function refurb(x0,z0,x1,z1,h,prog,id,acc){const pad=1.2;box(x0-pad,0,z0-pad,x1+pad,h+1.4,z1+pad,'#f1ede2',id,'#f1ede2',0.42);for(let y=2;y<h+1;y+=2)box(x0-pad-0.1,y,z1+pad,x1+pad+0.1,y+0.2,z1+pad+0.1,'#d68a1f',id);crane(x1+4,z0-2,h+14,2.4,id);for(let i=0;i<3;i++)hivis(x0+(x1-x0)*(0.2+0.3*i),z1+pad+1.5,id,i)}
+
+/* each facility's own design; returns the roof height for the label */
+function facB(k,l,x0,z0,x1,z1,id,acc,c){const W=x1-x0,Dz=z1-z0,cx=(x0+x1)/2;const f=0.5+l*0.09;
+ const bw=(W-8)*f,bd=(Dz-14)*f,bx0=cx-bw/2,bx1=cx+bw/2,bz0=z0+4+((Dz-14)-bd)*0.35,bz1=bz0+bd;const C=[cx,4,(bz0+bz1)/2];
+ switch(k){
+ case'gym':{if(l===1){box(bx0,0,bz0,bx1,5,bz1,'#b8c0c8',id,'#9aa3ab');for(let x=bx0+0.6;x<bx1;x+=0.9)F([[x,0.2,bz1+0.05],[x+0.3,0.2,bz1+0.05],[x+0.3,4.8,bz1+0.05],[x,4.8,bz1+0.05]],'#a8b0b8',C,id,2);box(cx-2.5,0,bz1,cx+2.5,3.6,bz1+0.1,'#5b6470',id);emit(2,()=>F([[bx0+1,3.6,bz1+0.1],[bx1-1,3.6,bz1+0.1],[bx1-1,4.4,bz1+0.1],[bx0+1,4.4,bz1+0.1]],GLS,C,id,3));approach(cx,bz1,z1,bw,id);return 6}
+  const h=l>=4?9:5.5;box(bx0,0,bz0,bx1,h,bz1,'#d3d9df',id,'#b9c1ca');glassZ(bx0+1,bx1-1,bz1+0.02,0.3,h-0.8,id,C,2.6);box(bx0,h-1,bz1,bx1,h-0.3,bz1+0.1,acc,id);
+  if(l>=3)sawtooth(bx0+1,bz0+1,bx1-1,l>=4?bz0+bd*0.55:bz1-1,h,id,'#c3cad2');
+  if(l>=4){const y=h+0.06,tz0=bz0+bd*0.6,tz1=bz1-1;rectF(bx0+1,tz0,bx1-1,tz1,'#c4553b',id,y);for(let i=1;i<3;i++)rectF(bx0+1.5,tz0+i*(tz1-tz0)/3-0.06,bx1-1.5,tz0+i*(tz1-tz0)/3+0.06,'#ffffff',id,y+0.01);box(bx0,h,tz1,bx1,h+1.1,tz1+0.1,'#cfe8ff',id,'#cfe8ff',0.45)}
+  if(l>=5){const ox=bx1+2,ow=Math.min(14,x1-ox-2);if(ow>5){rectF(ox,bz0,ox+ow,bz1,'#3a3f47',id);for(let z=bz0+2;z<bz1-2;z+=4)box(ox+1,0,z,ox+2.6,2.2,z+0.3,'#1f2328',id);rectF(ox+ow-3,bz0+1,ox+ow-1,bz1-1,'#3f9a4e',id,0.02)}}
+  canopy(cx-5,cx+5,bz1,3,3.6,id);approach(cx,bz1+3,z1,bw,id);return h+3}
+ case'science':case'ysci':{const h=4+Math.min(l,4)*3.2;box(bx0,0,bz0,bx1,h,bz1,'#f1f4f6',id,'#d9dee3');glassZ(bx0+1,bx1-1,bz1-0.6,0.3,h-0.6,id,C,1.8);
+  for(let x=bx0+0.8;x<bx1-0.5;x+=1.6)box(x,0.4,bz1-0.1,x+0.22,h-0.3,bz1+0.9,'#ffffff',id);
+  if(l>=2){const r=Math.min(5,bd*0.3);cyl(bx1,bz1-r,r,0,h,GLS,id,14,'#d9dee3');emit(2,()=>cyl(bx1,bz1-r,r-0.2,0.3,h-0.5,'#7fb9e0',id,14))}
+  if(l>=3){box(bx0+bw*0.1,h,bz0+bd*0.15,bx0+bw*0.6,h+3.6,bz1-bd*0.1,'#e6ebef',id,'#cfd5db');glassZ(bx0+bw*0.1+0.5,bx0+bw*0.6-0.5,bz1-bd*0.1+0.02,h+0.4,h+3.2,id,C,2);planter(bx0+bw*0.65,bz0+1,bx1-1,bz0+3,h,id)}
+  if(l>=4)wallStrip(bx0,bz0,bx1,bz1,h-1.1,h-0.4,acc,id,0,C);roofKit(l>=3?bx0+bw*0.6:bx0,bz0,bx1,bz1,h,id,l>=2);
+  if(k==='ysci'&&l>=2){const tz=Math.min(z1-6,bz1+5);track(x0+4,tz-3.2,x1-4,tz,4,id)}
+  if(l>=5)for(let i=0;i<3;i++){cyl(bx0-3,bz0+3+i*4.2,1.4,0,3,'#c9d1d8',id,10,'#eef2f5')}
+  canopy(cx-4,cx+4,bz1+0.9,2.6,3.4,id);approach(cx,bz1+3.5,z1,bw,id);return h+(l>=3?4:1)}
+ case'medical':{const h=4.2+Math.min(l,4)*3.2;const wing=bd*0.45;box(bx0,0,bz0,bx1,h,bz0+wing,'#f6f7f8',id,'#dfe4e8');box(bx0,0,bz0,bx0+bw*0.4,h,bz1,'#f6f7f8',id,'#dfe4e8');
+  punched(bx0,bz0,bx1,bz0+wing,h,3.2,id,C,'#4e8db5',2.6);punched(bx0,bz0+wing,bx0+bw*0.4,bz1,h,3.2,id,C,'#4e8db5',2.6);
+  box(bx0+bw*0.45,0,bz0+wing,bx0+bw*0.45+8,3.6,bz0+wing+6,'#e9edf0',id,'#cfd5db',0.95);ambulance(bx0+bw*0.45+4,bz0+wing+9,id);
+  const rc=[(bx0+bx1)/2+bw*0.15,bz0+wing/2];box(rc[0]-2,h+0.1,rc[1]-0.6,rc[0]+2,h+0.6,rc[1]+0.6,'#e33',id);box(rc[0]-0.6,h+0.1,rc[1]-2,rc[0]+0.6,h+0.6,rc[1]+2,'#e33',id);
+  if(l>=3)box(bx0+bw*0.4,0,bz1-bd*0.3,bx1,h-3,bz1,'#eef1f3',id,'#cfd5db'),punched(bx0+bw*0.4,bz1-bd*0.3,bx1,bz1,h-3,3.2,id,C,'#4e8db5',2.6);
+  if(l>=5){const hx=bx0+bw*0.2,hz=bz0+wing*0.5;cyl(hx,hz,4,h,h+0.4,'#3a3f47',id,16);rectF(hx-1.6,hz-0.3,hx+1.6,hz+0.3,'#ffffff',id,h+0.45);rectF(hx-1.6,hz-1.6,hx-1.1,hz+1.6,'#ffffff',id,h+0.45);rectF(hx+1.1,hz-1.6,hx+1.6,hz+1.6,'#ffffff',id,h+0.45)}
+  roofKit(bx0+bw*0.45,bz0,bx1,bz0+wing,h,id,l>=3);approach(bx0+bw*0.2,bz1,z1,bw*0.4,id);return h+2}
+ case'recovery':{const pz0=bz0,pz1=bz0+bd*0.62;box(bx0,0,pz0,bx1,2.6,pz1,'#d9d4c8',id,'#d9d4c8');rectF(bx0+2,pz0+2,bx1-2,pz1-2,'#2f9fd8',id,2.65);rectF(bx0+2.5,pz0+2.5,bx1-2.5,pz1-2.5,'#6ccff2',id,2.66);
+  vault(bx0,pz0,bx1,pz1,2.6,Math.min(9,(pz1-pz0)*0.42)+l*0.3,'#bfe3f7',id,0.5,4);
+  const oz=pz1+2;rectF(bx0,oz,bx1,z1-5,'#e1dccf',id);for(let i=0;i<l;i++){const px=bx0+2+i*(bw-4)/5;rectF(px,oz+1.5,px+(bw-4)/5-1.6,oz+6,'#2f9fd8',id,0.02);rectF(px+0.5,oz+2,px+(bw-4)/5-2.1,oz+5.5,'#6ccff2',id,0.03)}
+  if(l>=3)for(let i=0;i<2;i++){cyl(bx1-4-i*5,oz+9,1.8,0,0.9,'#c9c2b0',id,12,'#6ccff2')}
+  for(let i=0;i<Math.min(6,l*2);i++)box(bx0+2+i*3,0.3,oz+8,bx0+3.6+i*3,0.6,oz+10.2,'#ffffff',id);return 12+l}
+ case'analysis':{const ph=4;box(bx0+2,0,bz0+2,bx1-2,ph,bz1-2,'#cfcac0',id,'#bdb7ab');glassZ(bx0+3,bx1-3,bz1-1.98,0.3,ph-0.4,id,C,2.2);
+  const nh=Math.min(l,4)*3.4;box(bx0-1,ph,bz0,bx1+1,ph+nh,bz1+2,'#26364c',id,'#3d4b60');emit(2,()=>{for(let y=ph+1;y<ph+nh-0.6;y+=3.4)F([[bx0-0.8,y,bz1+2.06],[bx1+0.8,y,bz1+2.06],[bx1+0.8,y+1.8,bz1+2.06],[bx0-0.8,y+1.8,bz1+2.06]],'#5d86b3',C,id,2)});
+  emit(2,()=>wallStrip(bx0-1,bz0,bx1+1,bz1+2,ph+nh-0.9,ph+nh-0.3,acc,id,0,C));
+  for(let i=0;i<Math.min(3,l);i++){const dx=bx0+3+i*5;dome(dx,bz0+3,1.6,1.6,1.2,ph+nh+0.6,'#eef2f5',id);box(dx-0.15,ph+nh,bz0+2.85,dx+0.15,ph+nh+0.6,bz0+3.15,'#9aa3ab',id)}
+  if(l>=5)emit(2,()=>F([[cx-bw*0.3,ph+1,bz1+2.1],[cx+bw*0.3,ph+1,bz1+2.1],[cx+bw*0.3,ph+nh-1.4,bz1+2.1],[cx-bw*0.3,ph+nh-1.4,bz1+2.1]],acc,C,id,3));
+  approach(cx,bz1+2,z1,bw,id);return ph+nh+3}
+ case'lodge':{const fl=1+Math.ceil(l/2),h=fl*3.2;const wood='#b98a5e';gable(bx0,bz0,bx1,bz1-3,h,3.6,'#ece6dc','#5a4a44',id,false,3.2);
+  for(let x=bx0;x<bx1;x+=0.8)F([[x,0.3,bz1-2.96],[x+0.35,0.3,bz1-2.96],[x+0.35,h-0.3,bz1-2.96],[x,h-0.3,bz1-2.96]],wood,C,id,1);
+  for(let y=3.2;y<h;y+=3.2){box(bx0+1,y,bz1-3,bx1-1,y+0.25,bz1-1.4,'#e9edf0',id);box(bx0+1,y+0.25,bz1-1.5,bx1-1,y+1.2,bz1-1.4,'#cfe8ff',id,'#cfe8ff',0.45)}
+  emit(2,()=>{for(let y=0.6;y<h;y+=3.2)for(let x=bx0+1.5;x<bx1-2;x+=3.4)F([[x,y,bz1-2.9],[x+2.2,y,bz1-2.9],[x+2.2,y+2.2,bz1-2.9],[x,y+2.2,bz1-2.9]],'#3b4e63',C,id,2)});
+  if(l>=3)gable(bx1+1.5,bz0+2,Math.min(x1-3,bx1+1.5+bw*0.35),bz1-6,h-3.2,3,'#ece6dc','#5a4a44',id,true);
+  if(l>=5){const px=bx0+bw*0.2,pz=bz1+3;rectF(px,pz,px+bw*0.4,pz+5,'#e1dccf',id);rectF(px+0.6,pz+0.6,px+bw*0.4-0.6,pz+4.4,'#3fa9e0',id,0.02)}
+  approach(cx,bz1-1.4,z1,bw,id);return h+5}
+ case'academy':{if(l===1){const pz=bz0+bd*0.35;for(let i=0;i<3;i++){const ax=bx0+i*(bw/3);box(ax+0.8,0.4,pz,ax+bw/3-0.8,3.4,pz+7,'#e8e2d2',id,'#cfc8b6');emit(2,()=>{for(let wx=ax+1.6;wx<ax+bw/3-2.4;wx+=3)F([[wx,1.4,pz+7.02],[wx+1.8,1.4,pz+7.02],[wx+1.8,2.6,pz+7.02],[wx,2.6,pz+7.02]],'#3b5e85',C,id,2)});box(ax+bw/6-0.8,0,pz+7,ax+bw/6+0.8,0.4,pz+8.4,'#9aa3ab',id)}box(bx0+bw*0.34,3.4,pz,bx0+bw*0.66,6.4,pz+7,'#e2dbc8',id,'#cfc8b6');box(bx0+bw*0.66-1.2,0,pz+7,bx0+bw*0.66-0.2,3.4,pz+8.8,'#9aa3ab',id);flag(cx+bw*0.4,pz+10,7,c.c1,c.c2,id);approach(cx,pz+8.4,z1,bw,id);return 8}
+  const fl=Math.min(4,l),h=fl*3.4,brick='#a8694e';box(bx0,0,bz0,bx1,h,bz1,brick,id,'#8f98a2');punched(bx0,bz0,bx1,bz1,h,3.4,id,C,'#3b4e63',2.8);box(bx0,h-0.8,bz1,bx1,h-0.2,bz1+0.12,'#d9d4c8',id);roofKit(bx0,bz0,bx1,bz1,h,id,l>=3);if(l>=4){box(bx0+bw*0.35,h,bz0+bd*0.2,bx0+bw*0.65,h+3.2,bz1-bd*0.25,'#eef1f3',id,'#cfd5db');glassZ(bx0+bw*0.35+0.5,bx0+bw*0.65-0.5,bz1-bd*0.25+0.02,h+0.4,h+2.9,id,C,2)}
+  if(l>=3){const aw=Math.min(16,bw*0.3);box(cx-aw/2,0,bz1-0.2,cx+aw/2,h+2,bz1+3,GLS,id,'#dfe4e8',0.55);for(let x=cx-aw/2;x<=cx+aw/2;x+=1.4)box(x,0,bz1+2.9,x+0.18,h+2,bz1+3.05,acc,id)}
+  if(l>=4){box(bx0-4,0,bz0,bx0+2,h-3.4,bz1-bd*0.2,brick,id,'#8f98a2');box(bx1-2,0,bz0,bx1+4,h-3.4,bz1-bd*0.2,brick,id,'#8f98a2');box(bx0+bw*0.08,h-5,bz1+0.02,bx0+bw*0.08+5,h-0.6,bz1+0.2,c.c1,id);box(bx0+bw*0.08+1,h-4,bz1+0.21,bx0+bw*0.08+4,h-1.6,bz1+0.3,c.c2,id)}
+  if(l>=5){cyl(bx1-bw*0.16,bz1+1,4.2,0,h+3,GLS,id,16,'#dfe4e8');emit(2,()=>cyl(bx1-bw*0.16,bz1+1,4,0.3,h+2.6,'#7fb9e0',id,16));for(let i=0;i<4;i++)flag(cx-12+i*8,z1-7,9,c.c1,c.c2,id);coach(bx0+10,z1-4,c.c1)}
+  canopy(cx-6,cx+6,bz1+(l>=3?3:0),3,3.6,id);approach(cx,bz1+(l>=3?6:3),z1,bw,id);return h+(l>=5?5:3)}
+ case'boarding':{const n=Math.min(3,l);const hw=(bw-2*(n-1))/n;for(let i=0;i<n;i++){const hx0=bx0+i*(hw+2);gable(hx0,bz0,hx0+hw,bz0+Math.min(12,bd*0.6),6.4,3.2,['#a8694e','#9a5a43','#b3876a'][i],'#4a4f58',id,true,3.2)}
+  const gz=bz0+Math.min(12,bd*0.6)+1;rectF(bx0,gz,bx1,z1-6,'#6fae5f',id);for(let i=0;i<Math.min(6,l*2);i++)tree(bx0+4+i*(bw-8)/5,gz+3+(i%2)*3,0.6,id);bench(cx-4,gz+6,id);bench(cx+4,gz+6,id);
+  if(l>=4){const rx0=Math.max(x0+2,bx1-bw*0.45),rz0=gz+8;box(rx0,0,rz0,bx1,9.6,Math.min(z1-8,rz0+10),'#e8e3d8',id,'#9aa3ab');punched(rx0,rz0,bx1,Math.min(z1-8,rz0+10),9.6,3.2,id,C,'#3b4e63',2.6);for(let y=3.2;y<9.6;y+=3.2)box(rx0+1,y,Math.min(z1-8,rz0+10),bx1-1,y+0.25,Math.min(z1-8,rz0+10)+1.2,'#d9dde2',id)}
+  if(l>=5){const px=bx0+4,pz=gz+9;FL(Array.from({length:12},(_,i)=>[px+4+Math.cos(i/12*6.283)*4,0.02,pz+Math.sin(i/12*6.283)*2.4]),'#4f9fd0',id)}
+  rectF(cx-1.6,z1-6,cx+1.6,z1-0.4,'#d6d1c6',id);return 11}
+ case'school':{const h=l>=2?6.8:3.4;const cols=['#f2c14e','#4ea3f2','#e46a6a','#62c48a'];const bwx=bw*(l>=3?0.62:0.8);box(bx0,0,bz0,bx0+bwx,h,bz0+bd*0.55,'#ece8e0',id,'#b9c1ca');if(l>=2&&l<4)roofKit(bx0,bz0,bx0+bwx,bz0+bd*0.55,h,id,false);
+  for(let x=bx0+1,i=0;x<bx0+bwx-3;x+=4,i++){F([[x,0.4,bz0+bd*0.55+0.06],[x+3.2,0.4,bz0+bd*0.55+0.06],[x+3.2,h-0.5,bz0+bd*0.55+0.06],[x,h-0.5,bz0+bd*0.55+0.06]],cols[i%4],C,id,2);emit(2,()=>{for(let y=0.9;y<h-1;y+=3.4)F([[x+0.5,y,bz0+bd*0.55+0.1],[x+2.7,y,bz0+bd*0.55+0.1],[x+2.7,y+1.7,bz0+bd*0.55+0.1],[x+0.5,y+1.7,bz0+bd*0.55+0.1]],'#3b4e63',C,id,3)})}
+  if(l>=2){const cz0=bz0+bd*0.55+5;court(bx0,cz0,bx0+Math.min(24,bwx),Math.min(z1-5,cz0+13),id)}
+  if(l>=3){const r=Math.min(6,bw*0.16);cyl(bx1-r-1,bz0+r+2,r,0,h+2,GLS,id,16,'#dfe4e8');emit(2,()=>cyl(bx1-r-1,bz0+r+2,r-0.2,0.3,h+1.6,'#7fb9e0',id,16))}
+  if(l>=4)for(let i=0;i<4;i++){const sx=bx0+2+i*((bwx-4)/4);F([[sx,h+0.2,bz0+2],[sx+(bwx-4)/4-1,h+0.2,bz0+2],[sx+(bwx-4)/4-1,h+1.2,bz0+5],[sx,h+1.2,bz0+5]],'#2a4a8c',[sx,h-2,bz0+3],id,1)}
+  if(l>=5){const cz0=bz0+bd*0.55+5;for(const x of[bx0,bx0+Math.min(24,bwx)])box(x-0.2,0,cz0-0.2,x+0.2,5,cz0+0.2,'#9aa3ab',id);F([[bx0,5,cz0],[bx0+Math.min(24,bwx),5,cz0],[bx0+Math.min(24,bwx),5.6,Math.min(z1-5,cz0+13)],[bx0,5.6,Math.min(z1-5,cz0+13)]],'#2a4a8c',[bx0+10,3,cz0+6],id,0,0.85)}
+  return h+3}}
+ return 6}
+
 /* training ground and academy */
 function campus3(defs,state,kind,zones){SC={f:[],fl:[],lb:[],gl:[],em:0,lit:0};const c=me();const acc=['#f2f2f2','#ffffff'].includes(c.c1)?c.c2:c.c1;
 /* countryside: patchwork fields with hedgerows, woods, a farm and a country lane */
@@ -2153,26 +2315,37 @@ function campus3(defs,state,kind,zones){SC={f:[],fl:[],lb:[],gl:[],em:0,lit:0};c
  for(const s of[-1,1])for(let x=-195;x<=195;x+=13)tree(x,s*121,0.9,null);for(const s of[-1,1])box(-210,0,s*127-0.15,210,2.2,s*127+0.15,'#3c4a3e',null,'#2f3a31',0.85);
  for(let x=-160;x<=190;x+=30){lamp(x,-6.8,7,null);lamp(x+15,6.8,7,null)}
  box(-160,3.4,6.4,190,3.8,9,'#dfe4e8',null,'#eef1f4');for(let x=-160;x<=190;x+=14)box(x,0,8.5,x+0.3,3.4,8.8,'#8f98a2',null);
- for(const [k,x,y,w,h] of zones){const id=kind+':'+k;const d=defs[k];const l=state[k]||0;const b=busy(kind,k);const x0=(x-300)*0.62,z0=(y-170)*0.62,x1=x0+w*0.62,z1=z0+h*0.62,cx=(x0+x1)/2,cz=(z0+z1)/2,W=x1-x0,Dz=z1-z0;
+ for(const [k,x,y,w,h] of zones){const id=kind+':'+k;const d=defs[k];const l=state[k]||0;const b=busy(kind,k);const pr=projProg(b);const x0=(x-300)*0.62,z0=(y-170)*0.62,x1=x0+w*0.62,z1=z0+h*0.62,cx=(x0+x1)/2,cz=(z0+z1)/2,W=x1-x0,Dz=z1-z0;
   FL([[x0,0,z0],[x1,0,z0],[x1,0,z1],[x0,0,z1]],l?'#62ab66':'#559c58',id,!l&&!b);let top=6;
-  if(b){scaffold(cx-W*0.28,cz-Dz*0.28,cx+W*0.28,cz+Dz*0.28,14,id);top=30}
-  else if(!l)label(cx,2,cz,'+ Build',id);
-  else if(d[2]==='pitch'){const cols=l>2?3:l,rows=l>3?2:1;const pw=(W-6)/cols-5,ph=(Dz-6)/rows-5;SC.lit=1;
-   for(let i=0;i<l;i++){const px=x0+3+(i%cols)*(pw+5),pz=z0+3+Math.floor(i/cols)*(ph+5);const art=l>=2&&i===1;rectF(px-1.4,pz-1.4,px+pw+1.4,pz+ph+1.4,art?'#2c3a33':'#3f8a46',id);
+  if(!l&&!b)label(cx,2,cz,'+ Build',id);
+  else if(d[2]==='pitch'){const tl=b?Math.min(5,l+1):l;const cols=tl>2?3:tl,rows=tl>3?2:1;const pw=(W-6)/cols-5,ph=(Dz-6)/rows-5;SC.lit=1;
+   for(let i=0;i<tl;i++){const px=x0+3+(i%cols)*(pw+5),pz=z0+3+Math.floor(i/cols)*(ph+5);
+    if(i>=l){/* groundworks for the new pitch: stripped earth, drainage trenches, roller and digger */rectF(px-1.4,pz-1.4,px+pw+1.4,pz+ph+1.4,'#9c8a68',id);for(let t=px+3;t<px+pw-2;t+=5)rectF(t,pz+1,t+0.5,pz+ph-1,'#7d6c50',id,0.01);
+     if(pr>0.5){const g=Math.min(1,(pr-0.5)*2);rectF(px,pz,px+pw*g,pz+ph,'#4c9a4f',id,0.02)}
+     box(px+pw*0.3-1.5,0.5,pz+ph*0.5-1,px+pw*0.3+1.5,2,pz+ph*0.5+1,'#f2b705',id);cyl(px+pw*0.3-2,pz+ph*0.5,0.9,0,1.8,'#555',id,8);
+     box(px+pw*0.7-1.4,0.4,pz+ph*0.4-1,px+pw*0.7+1.4,2.2,pz+ph*0.4+1,'#f2b705',id);box(px+pw*0.7+1.4,1.5,pz+ph*0.4-0.25,px+pw*0.7+4,2,pz+ph*0.4+0.25,'#e0a800',id);
+     for(let q=0;q<4;q++)hivis(px+pw*(0.2+0.2*q),pz+ph*0.75,id,q);for(let xx=px-1.4;xx<px+pw+1;xx+=4)box(xx,0,pz+ph+1.6,Math.min(px+pw+1.4,xx+4),2,pz+ph+1.75,(xx-px)/4%2<1?acc:'#f4f5f6',id);continue}
+    const art=l>=2&&i===1;rectF(px-1.4,pz-1.4,px+pw+1.4,pz+ph+1.4,art?'#2c3a33':'#3f8a46',id);
     if(art){rectF(px,pz,px+pw,pz+ph,'#2e9a52',id)}else pitchFlats(px,pz,pw,ph,{q:Math.min(5,l),style:i%3===2?'checks':'stripes'},id,12);pitchLines(px+0.6,pz+0.6,pw-1.2,ph-1.2,id,false);for(let q=0;q<(i===0?14:8);q++){const a=h3(i*31+q),bq=h3(i*17+q*5);person(px+pw*(0.15+0.7*a),pz+ph*(0.15+0.7*bq),q%2?(i===0?'#ff8a1f':acc):'#d7f03c',id)}
-    for(const [gx,dir] of[[px+0.6,-1],[px+pw-0.6,1]])goalFrame(gx,pz+ph/2,dir,id,Math.min(0.75,pw/60));
-    if(i===0){for(let k=0;k<6;k++)pyr(px+pw*0.3+k*2.4,pz+ph*0.3,0.35,0.8,0,'#ff8a1f',id);for(let k=0;k<3;k++)box(px+pw*0.6+k*2.5,0,pz+ph*0.7,px+pw*0.6+k*2.5+0.5,1.9,pz+ph*0.7+0.5,'#ffd23f',id);if(l>=4){const sz=pz-1.4;for(let r=0;r<3;r++)box(px+pw*0.25,0,sz-1.2*(r+1),px+pw*0.75,0.6*(r+1),sz-1.2*r,r%2?shadeHex(acc,0.8):acc,id,undefined)}}
+    for(const [gx,dir] of[[px+0.6,-1],[px+pw-0.6,1]]){goalFrame(gx,pz+ph/2,dir,id,Math.min(0.75,pw/60));if(l>=2)box(gx+dir*2.2-0.1,0,pz+ph/2-8,gx+dir*2.2+0.1,6,pz+ph/2+8,'#2a2f36',id,'#2a2f36',0.28)}
+    if(l>=2){for(const s2 of[-1,1]){const dx=px+pw/2+s2*7;box(dx-2.2,0,pz-3.2,dx+2.2,2.2,pz-1.8,'#cfe8ff',id,'#e9edf0',0.5)}}
+    if(i===0){for(let k2=0;k2<6;k2++)pyr(px+pw*0.3+k2*2.4,pz+ph*0.3,0.35,0.8,0,'#ff8a1f',id);for(let k2=0;k2<3;k2++)box(px+pw*0.6+k2*2.5,0,pz+ph*0.7,px+pw*0.6+k2*2.5+0.5,1.9,pz+ph*0.7+0.5,'#ffd23f',id);
+     if(l>=4){/* show pitch: a covered stand along the far touchline */const sz=pz-1.6,rw=l>=5?5:3,sx0=px+pw*(l>=5?0.12:0.25),sx1=px+pw*(l>=5?0.88:0.75);for(let r=0;r<rw;r++)box(sx0,0,sz-1.1*(r+1),sx1,0.55*(r+1)+0.3,sz-1.1*r,r%2?shadeHex(acc,0.82):acc,id,undefined);
+      const ry=0.55*rw+3.2,rz=sz-1.1*rw-0.4;box(sx0-0.5,0,rz-0.5,sx0,ry,rz,'#8f98a2',id);box(sx1,0,rz-0.5,sx1+0.5,ry,rz,'#8f98a2',id);F([[sx0-0.6,ry,rz-0.6],[sx1+0.6,ry,rz-0.6],[sx1+0.6,ry-0.8,sz+0.4],[sx0-0.6,ry-0.8,sz+0.4]],'#d9dde2',[ (sx0+sx1)/2,ry-3,(rz+sz)/2],id);
+      if(l>=5)box((sx0+sx1)/2-5,0,rz-4,(sx0+sx1)/2+5,3.4,rz-0.5,'#e8e3d8',id,'#9aa3ab')}}
     if(l>=3)for(const [fx,fz] of[[px-1,pz-1],[px+pw+1,pz-1],[px-1,pz+ph+1],[px+pw+1,pz+ph+1]]){box(fx-0.25,0,fz-0.25,fx+0.25,12,fz+0.25,'#8a9096',id);emit(1,()=>box(fx-1,12,fz-0.5,fx+1,13,fz+0.5,'#fffbe0',id));glow(fx,12,fz,12)}}
+   {const gx=x1-7,gz=z1-4;box(gx,0,gz-2.5,gx+5,2.8,gz+0.5,'#6b7c5a',id,'#5a4a44');box(gx+5.5,0.3,gz-1.6,gx+7.2,1.2,gz-0.2,'#2f8f3e',id)}
+   if(b)crane(x1-3,z0+3,16,3.4,id);
    SC.lit=0;top=4}
-  else if(d[2]==='dome'){const rx=(W/2-4)*(0.55+l*0.09),rz=(Dz/2-4)*(0.55+l*0.09);cyl(cx,cz,Math.min(rx,rz),0,1.5,'#c9d1d8',id,18);dome(cx,cz,rx,rz,10+l*3,1.5,'#f4f6f8',id,1);box(cx-2.5,0,cz+rz-1,cx+2.5,3,cz+rz+2,'#c9d1d8',id);emit(2,()=>F([[cx-1.6,0.2,cz+rz+2.05],[cx+1.6,0.2,cz+rz+2.05],[cx+1.6,2.4,cz+rz+2.05],[cx-1.6,2.4,cz+rz+2.05]],'#2b4a6b',[cx,1,cz],id,2));top=14+l*3}
-  else{const bw=(W-8)*(0.44+l*0.1),bd=(Dz-12)*(0.44+l*0.1),h=4.5+l*4;const col={gym:'#c5cdd6',science:'#e6edf3',medical:'#f6f7f8',recovery:'#d5e7ee',analysis:'#56677f',lodge:'#c9a27c',academy:'#ece2cc',boarding:'#c99a74',school:'#ddd5ea',ysci:'#e6edf3'}[k]||'#ddd';const roof={analysis:'#3d4b60',lodge:'#8a6a4c',boarding:'#8a6a4c'}[k]||'#b9c1ca';
-   const bx0=cx-bw/2,bz0=cz-bd/2-(d[2]==='pool'?4:0);bld(bx0,bz0,bx0+bw,bz0+bd,h,col,roof,id,4,acc);
-   box(cx-4,0,bz0+bd,cx+4,3.4,bz0+bd+3,'#9fd2f5',id,'#e9edf0',0.7);box(cx-5,3.4,bz0+bd-0.5,cx+5,3.9,bz0+bd+4,'#e9edf0',id);rectF(cx-1.6,bz0+bd+3,cx+1.6,z1-0.5,'#d6d1c6',id);
-   for(let x=bx0;x<bx0+bw-1;x+=2.5)if(Math.abs(x+1-cx)>6)hedge(x,bz0+bd+0.6,x+1.8,bz0+bd+1.6,id);for(const tx of[bx0-2,bx0+bw+2])tree(tx,bz0+bd+2,0.7,id);
-   if(k==='medical'){box(cx-1.6,h+0.75,cz-0.5,cx+1.6,h+1.1,cz+0.5,'#e33',id);box(cx-0.5,h+0.75,cz-1.6,cx+0.5,h+1.1,cz+1.6,'#e33',id)}
-   if(k==='lodge'&&l>=5){FL(Array.from({length:14},(_,i)=>[bx0+bw*0.7+Math.cos(i/14*6.283)*3,h+0.12,bz0+bd*0.65+Math.sin(i/14*6.283)*3]),'#33404f',id);rectF(bx0+bw*0.7-1,bz0+bd*0.65-1.6,bx0+bw*0.7+1,bz0+bd*0.65+1.6,'#ffffff',id,h+0.14)}
-   if(d[2]==='pool'){rectF(x0+2,z1-12,x1-2,z1-2,'#d8d3c6',id);for(let i=0;i<l;i++){const px=x0+4+i*(W-8)/5;rectF(px,z1-10.5,px+(W-8)/5-2,z1-3.5,'#2f9fd8',id);rectF(px+0.6,z1-9.9,px+(W-8)/5-2.6,z1-4.1,'#6ccff2',id)}for(let i=0;i<4;i++)box(x0+5+i*4,0,z1-11.6,x0+7+i*4,0.5,z1-10.8,'#f2f2f2',id)}top=h+3}
-  label(cx,top+3,cz,d[0]+(l?' · L'+l:''),id)}
+  else if(b&&!l){site(x0,z0,x1,z1,pr,d[2]==='dome'?14:Math.min(16,6+Dz*0.12),id,acc);top=Math.max(18,8+16*pr)}
+  else if(d[2]==='dome'){const tl=l;if(tl<=2){const rx=(W/2-4)*(0.55+tl*0.09),rz=(Dz/2-4)*(0.55+tl*0.09);cyl(cx,cz,Math.min(rx,rz),0,1.5,'#c9d1d8',id,18);dome(cx,cz,rx,rz,10+tl*3,1.5,'#f4f6f8',id,1);box(cx-2.5,0,cz+rz-1,cx+2.5,3,cz+rz+2,'#c9d1d8',id);emit(2,()=>F([[cx-1.6,0.2,cz+rz+2.05],[cx+1.6,0.2,cz+rz+2.05],[cx+1.6,2.4,cz+rz+2.05],[cx-1.6,2.4,cz+rz+2.05]],'#2b4a6b',[cx,1,cz],id,2));top=14+tl*3}
+    else{/* full indoor hall: steel-ribbed barrel vault over a glazed base, entrance pavilion */const hw=(W-10)*(0.62+tl*0.07)/2,hd=(Dz-14)*(0.62+tl*0.07)/2;const hx0=cx-hw,hx1=cx+hw,hz0=cz-hd-3,hz1=cz+hd-3;const C=[cx,4,cz];
+     box(hx0,0,hz0,hx1,4.5,hz1,'#d9dee3',id,'#d9dee3');glassZ(hx0+1,hx1-1,hz1+0.02,0.3,4.2,id,C,3);vault(hx0,hz0,hx1,hz1,4.5,8+tl*2,'#eef2f6',id,1,5);
+     emit(2,()=>F([[hx1+0.05,4.6,hz0+3],[hx1+0.05,4.6,hz1-3],[hx1+0.05,8+tl*2,(hz0+hz1)/2+2],[hx1+0.05,8+tl*2,(hz0+hz1)/2-2]],GLS,C,id,2,0.9));
+     box(cx-6,0,hz1,cx+6,4,hz1+5,GLS,id,'#e9edf0',0.6);box(cx-7,4,hz1-0.5,cx+7,4.6,hz1+6,'#e9edf0',id);if(tl>=5)box(hx0-0.2,4.4,hz1-0.2,hx1+0.2,5.2,hz1+0.05,acc,id);approach(cx,hz1+5,z1,hw*2,id);top=14+tl*2}
+    if(b)refurb(cx-(W-10)*0.4,cz-(Dz-14)*0.4,cx+(W-10)*0.4,cz+(Dz-14)*0.35,12+l*2,pr,id,acc)}
+  else{top=facB(k,l,x0,z0,x1,z1,id,acc,c);if(b){const f=0.5+l*0.09,bw=(W-8)*f,bd=(Dz-14)*f;refurb(cx-bw/2,z0+4+((Dz-14)-bd)*0.35,cx+bw/2,z0+4+((Dz-14)-bd)*0.35+bd,top-2,pr,id,acc);top+=6}}
+  label(cx,top+3,cz,d[0]+(b?(l?' · upgrading to L'+(b.to||l+1):' · under construction'):l?' · L'+l:''),id)}
  return{ext:[210,130]}}
 const TRZ=[['pitches',12,12,276,150],['dome',300,12,150,150],['gym',462,12,126,72],['science',462,90,126,72],['medical',12,178,138,150],['recovery',160,178,150,150],['analysis',320,178,130,150],['lodge',460,178,128,150]];
 const YFZ=[['ypitch',12,12,280,150],['academy',304,12,284,150],['boarding',12,178,184,150],['school',208,178,184,150],['ysci',404,178,184,150]];
