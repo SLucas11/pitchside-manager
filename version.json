@@ -1,1 +1,1 @@
-{"version":"2.7.0","notes":"Watch match now has three cameras: top-down, TV camera and pitchside, with the crowd in the stands. Crowds match the tickets sold for each match, home and away fans wear their club colours, and the crowd noise scales with attendance."}
+{"version":"2.7.1","notes":"The TV and pitchside cameras now work when you play matches too, with controls that follow the camera. Press the Camera button (or C) to switch."}
