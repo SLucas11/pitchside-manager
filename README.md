@@ -1,11 +1,14 @@
 # Pitchside Manager
 
-A football management game with real European clubs (including the Scottish lower leagues), 3D stadium, training ground and academy builders, and playable or simulated matches.
+A football management game with real European clubs (including the Scottish lower leagues), 3D stadium, training ground and academy builders, and playable or simulated matches. Plays in landscape.
 
-## Play / install on phone or tablet
+**Play:** https://slucas11.github.io/pitchside-manager/
 
-1. Enable GitHub Pages for this repo (Settings → Pages → deploy from `main`, root folder).
-2. Open the Pages link on your phone or tablet.
-3. **iPhone/iPad:** Share → Add to Home Screen. **Android:** browser menu → Install app.
+## Install on phone or tablet
 
-It then opens full-screen like an app and works offline after the first load.
+Tap **📲 Get the app** on the title screen, or:
+
+- **iPhone/iPad (Safari):** Share → **Add to Home Screen**
+- **Android (Chrome):** ⋮ menu → **Install app**
+
+It then opens full-screen from its own home-screen tile and works offline.

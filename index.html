@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#061634"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pitchside"><link rel="apple-touch-icon" href="icon.svg"><link rel="icon" href="icon.svg"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.json"><script>window.PSAPP={installed:function(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}}</script><meta name="theme-color" content="#061634"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pitchside"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Pitchside Manager</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -959,7 +959,7 @@ function slotCard(k,mode){const m=slotMeta(k),has=!!m&&!!localStorage.getItem(sk
  return`<div class="slotc ${has?'':'empty'}"><div class="sh"><span class="sn">${name}</span>${has?`<span class="mute small">${esc(m.at)}</span>`:''}</div>${has?`<b>${esc(m.club)}</b><span>${esc(m.lg)} · ${esc(m.season)} · ${m.week?'week '+m.week:'pre-season'}</span><span>Bank ${fm(m.bank)}</span>`:`<span class="mute">${k==='auto'?'Your progress is saved here automatically.':'Empty'}</span>`}
  <div class="frow">${mode==='save'?(k==='auto'?'':`<button class="btn sm" data-act="save" data-v="${k}">${has?'Overwrite':'Save here'}</button>`):has?`<button class="btn sm" data-act="load" data-v="${k}">Load</button>`:''}${mode==='load'&&has?`<button class="btn ${UI.delAsk===k?'red':'ghost'} sm" data-act="delslot" data-v="${k}">${UI.delAsk===k?'Tap again to delete':'Delete'}</button>`:''}</div></div>`}
 function renderTitle(){const auto=slotMeta('auto')&&readSlot('auto');const any=SLOTS.some(k=>slotMeta(k));
- $('#app').innerHTML=`<section class="title"><div class="wrap tin"><div class="tmenu"><h1 class="logo"><span class="l1">Pitchside</span><span class="l2">Manager <span class="yr">27</span></span></h1><p class="tsub">2026/27 season · 198 clubs · 12 leagues</p><nav class="tbtns">${auto?`<button class="btn tall" data-act="resume"><span>Continue</span><small>${esc(auto?slotMeta('auto').club+' · '+slotMeta('auto').season:'')}</small></button>`:''}<button class="btn tall ${auto?'alt':''}" data-act="screen" data-v="new"><span>New game</span><small>Pick a club and an owner</small></button><button class="btn tall ghost" data-act="screen" data-v="load" ${any?'':'disabled'}><span>Load game</span><small>${any?'Autosave and three save slots':'No saves yet'}</small></button></nav></div>${heroPitch()}</div></section>
+ $('#app').innerHTML=`<section class="title"><div class="wrap tin"><div class="tmenu"><h1 class="logo"><span class="l1">Pitchside</span><span class="l2">Manager <span class="yr">27</span></span></h1><p class="tsub">2026/27 season · 198 clubs · 12 leagues</p><nav class="tbtns">${auto?`<button class="btn tall" data-act="resume"><span>Continue</span><small>${esc(auto?slotMeta('auto').club+' · '+slotMeta('auto').season:'')}</small></button>`:''}<button class="btn tall ${auto?'alt':''}" data-act="screen" data-v="new"><span>New game</span><small>Pick a club and an owner</small></button><button class="btn tall ghost" data-act="screen" data-v="load" ${any?'':'disabled'}><span>Load game</span><small>${any?'Autosave and three save slots':'No saves yet'}</small></button>${window.PSAPP&&!PSAPP.installed()?`<button class="btn tall ghost" data-inst><span>📲 Get the app</span><small>Install Pitchside on this phone or tablet</small></button>`:''}</nav></div>${heroPitch()}</div></section>
  <main class="wrap main"><div class="frow sndrow">${sndBtns()}</div><p class="mute small">Music starts when you tap or press a key. Saves live in this browser on this device, and your game autosaves after every action.</p></main>`}
 function renderLoad(){$('#app').innerHTML=`<section class="hero"><div class="wrap"><h1 class="logo"><span class="l1">Load game</span></h1></div></section><main class="wrap main"><div class="frow"><button class="btn ghost sm" data-act="screen" data-v="title">Back to main menu</button></div><div class="slots">${SLOTS.map(k=>slotCard(k,'load')).join('')}</div></main>`}
 function openMenu(){modal(`<div class="gmenu"><h2>Menu</h2><p class="mute small">${esc(me().n)} · ${seasonLbl()} · ${dateLbl(S.week)}</p><h3>Save game</h3><div class="slots">${SLOTS.map(k=>slotCard(k,'save')).join('')}</div><div class="frow"><button class="btn ghost" data-act="loadmenu">Load game</button><button class="btn ghost" data-act="close">Resume</button><button class="btn ghost" data-act="title">Main menu</button></div><h3>Sound</h3><div class="frow sndrow">${sndBtns()}</div><p class="mute small">Going to the main menu keeps your autosave, so you can carry on with Continue.</p></div>`)}
@@ -1646,4 +1646,41 @@ const hot=window.claude&&window.claude.hot;if(hot&&hot.ready)hot.ready(start);el
 }
 </script>
 
-<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
+<style>
+#rot{position:fixed;inset:0;z-index:200;display:none;place-items:center;text-align:center;padding:24px;background:radial-gradient(700px 400px at 50% 20%,rgba(92,200,255,.25),transparent 60%),#061634;color:#fff;font:600 18px Inter,system-ui,sans-serif}
+#rot .ph{width:70px;height:120px;border:5px solid #fff;border-radius:16px;margin:0 auto 22px;position:relative;animation:psrot 2.2s ease-in-out infinite}
+#rot .ph::after{content:'';position:absolute;left:50%;bottom:7px;width:16px;height:4px;margin-left:-8px;border-radius:2px;background:#fff}
+#rot small{display:block;margin-top:8px;font-weight:400;font-size:14px;color:#a9c3e8}
+@keyframes psrot{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse){#rot{display:grid}body{overflow:hidden}}
+#inst{position:fixed;inset:0;z-index:150;background:rgba(2,10,30,.65);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+#inst[hidden]{display:none}
+#inst .ib{position:relative;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(180deg,#173a7a,#0f2a5c);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.5);color:#fff;font:15px/1.5 Inter,system-ui,sans-serif}
+#inst .ih{display:flex;gap:14px;align-items:center;margin-bottom:10px;padding-right:36px}#inst .ih img{width:64px;height:64px;border-radius:15px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#inst h2{margin:0;font:800 22px Outfit,Inter,sans-serif}#inst ol{margin:10px 0 0;padding-left:22px}#inst li{margin:6px 0}#inst .x{color:#fff}
+</style>
+<div id="rot"><div><div class="ph"></div>Turn your device sideways<small>Pitchside Manager plays in landscape</small></div></div>
+<div id="inst" hidden><div class="ib"><button class="x" data-instx aria-label="Close">×</button><div class="ih"><img src="apple-touch-icon.png" alt=""><div><h2>Get Pitchside Manager</h2><div class="mute small">Free · works offline · no app store</div></div></div><div id="instb"></div></div></div>
+<script>
+(function(){
+var dp=null,ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installed(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+window.PSAPP={installed:installed};
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+window.addEventListener('appinstalled',function(){dp=null;sheet('<p>Installed! Look for the <b>Pitchside</b> tile on your home screen.</p>')});
+function sheet(h){document.getElementById('instb').innerHTML=h;document.getElementById('inst').hidden=false}
+function lock(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}catch(e){}}
+document.addEventListener('click',function(e){
+ if(e.target.closest('[data-instx]')||e.target.id==='inst'){document.getElementById('inst').hidden=true;return}
+ if(!e.target.closest('[data-inst]'))return;
+ e.preventDefault();
+ if(dp){dp.prompt();dp.userChoice.then(function(){dp=null});return}
+ if(ios){sheet(/CriOS|FxiOS|EdgiOS/.test(ua)?'<p>On iPhone and iPad, apps install from <b>Safari</b>. Open this page in Safari, then:</p><ol><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>':'<ol><li>Tap the <b>Share</b> button <span aria-hidden="true">⬆︎</span> at the bottom (iPhone) or top (iPad) of Safari.</li><li>Scroll down and choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The Pitchside tile appears on your home screen.</li></ol>');return}
+ if(/Android/.test(ua)){sheet('<ol><li>Tap the browser menu <b>⋮</b> (top right in Chrome).</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm with <b>Install</b>.</li></ol>');return}
+ sheet('<p>Open <b>slucas11.github.io/pitchside-manager</b> on your phone or tablet and tap <b>Get the app</b> there.</p><p class="mute small">On a computer, Chrome or Edge can install it too: use the install icon at the right of the address bar.</p>');
+});
+if(installed())lock();
+document.addEventListener('fullscreenchange',lock);
+})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script></body></html>
