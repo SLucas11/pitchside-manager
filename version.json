@@ -1,1 +1,1 @@
-{"version":"2.9.1","notes":"Cleaner pitch (much less dust and grain), compact kick-off shape, and a closer TV camera that eases out when play reaches the near touchline."}
+{"version":"3.0.0","notes":"New sound engine: every effect is prepared once and played back cheaply, which fixes the crackling and dropouts in matches. Upgraded crowd: applause at kick-off, half and full time, boos for fouls on your players and for home defeats, cheers for wins, applause for good saves."}
